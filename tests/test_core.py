@@ -30,6 +30,12 @@ def test_prompt():
 	assert d.isIdlePrompt("peera@srv:~$")
 	assert not d.isIdlePrompt("peera@srv:~$ ls")
 	assert d.split("hello world") == (None, "hello world")
+	# two-line prompts (Git Bash, zsh/Starship)
+	assert d.split("$ git status") == ("$", "git status")
+	assert d.isIdlePrompt("$") and d.isIdlePrompt(" $ ")
+	assert d.split("❯ npm test") == ("❯", "npm test")
+	assert d.match("$100 total") is None and d.match("# comment") is None
+	assert prompt.parseSession("peera@PEERA-PC MINGW64 ~/termAssist (main)") == ("peera", "PEERA-PC", "~/termAssist")
 
 
 def test_password_error_session():

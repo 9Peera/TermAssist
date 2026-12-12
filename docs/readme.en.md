@@ -12,6 +12,7 @@ TermAssist makes working on Linux servers (such as Ubuntu) through a terminal pr
 * PuTTY, KiTTY, PuTTYtel
 * PuTTY embedded in MTPuTTY and SuperPuTTY
 * Windows Terminal and the Windows console (cmd, PowerShell), for example with `ssh`
+* Git Bash and shells with two-line prompts (zsh, Starship)
 * MobaXterm and other programs added in the settings (experimental)
 
 ## Getting started

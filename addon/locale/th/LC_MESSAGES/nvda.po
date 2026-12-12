@@ -8,103 +8,103 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: globalPlugins/termAssist/__init__.py:448
+#: globalPlugins/termAssist/__init__.py:463
 msgid "Press NVDA+Control+Shift+P, then:"
 msgstr "กด NVDA+Control+Shift+P แล้วกด:"
 
-#: globalPlugins/termAssist/__init__.py:346
+#: globalPlugins/termAssist/__init__.py:361
 msgid "TermAssist: status of nano, vim, pager, top or htop"
 msgstr "TermAssist: สถานะของ nano, vim, โหมดอ่านทีละหน้า, top หรือ htop"
 
-#: globalPlugins/termAssist/__init__.py:374
+#: globalPlugins/termAssist/__init__.py:389
 msgid "Getting the list from the server"
 msgstr "กำลังดึงรายการจากเซิร์ฟเวอร์"
 
-#: globalPlugins/termAssist/__init__.py:428
+#: globalPlugins/termAssist/__init__.py:443
 msgid "Enter the TermAssist command layer"
 msgstr "เข้าโหมดคำสั่ง TermAssist"
 
-#: globalPlugins/termAssist/__init__.py:449
+#: globalPlugins/termAssist/__init__.py:464
 msgid "TermAssist help"
 msgstr "ความช่วยเหลือ TermAssist"
 
-#: globalPlugins/termAssist/__init__.py:444
+#: globalPlugins/termAssist/__init__.py:459
 msgid "TermAssist: list layer commands"
 msgstr "TermAssist: แสดงปุ่มในโหมดคำสั่ง"
 
-#: globalPlugins/termAssist/__init__.py:476
+#: globalPlugins/termAssist/__init__.py:491
 msgid "TermAssist: read the current command"
 msgstr "TermAssist: อ่านคำสั่งในบรรทัดปัจจุบัน"
 
-#: globalPlugins/termAssist/__init__.py:484
+#: globalPlugins/termAssist/__init__.py:499
 msgid "TermAssist: read the top line of the screen"
 msgstr "TermAssist: อ่านบรรทัดบนสุดของหน้าจอ"
 
-#: globalPlugins/termAssist/__init__.py:491
+#: globalPlugins/termAssist/__init__.py:506
 msgid "TermAssist: read the bottom line of the screen"
 msgstr "TermAssist: อ่านบรรทัดล่างสุดของหน้าจอ"
 
-#: globalPlugins/termAssist/__init__.py:498
+#: globalPlugins/termAssist/__init__.py:513
 msgid "TermAssist: summary of the last command"
 msgstr "TermAssist: สรุปผลคำสั่งล่าสุด"
 
-#: globalPlugins/termAssist/__init__.py:525
+#: globalPlugins/termAssist/__init__.py:540
 msgid "Output: "
 msgstr "ผลลัพธ์: "
 
-#: globalPlugins/termAssist/__init__.py:516
+#: globalPlugins/termAssist/__init__.py:531
 msgid "TermAssist: view output of the last command"
 msgstr "TermAssist: ดูผลลัพธ์ของคำสั่งล่าสุด"
 
-#: globalPlugins/termAssist/__init__.py:537
+#: globalPlugins/termAssist/__init__.py:552
 msgid "Terminal history"
 msgstr "ประวัติเทอร์มินัล"
 
-#: globalPlugins/termAssist/__init__.py:528
+#: globalPlugins/termAssist/__init__.py:543
 msgid "TermAssist: view the whole output history"
 msgstr "TermAssist: ดูประวัติผลลัพธ์ทั้งหมด"
 
-#: globalPlugins/termAssist/__init__.py:539
+#: globalPlugins/termAssist/__init__.py:554
 msgid "TermAssist: session information"
 msgstr "TermAssist: ข้อมูลเซสชัน"
 
-#: globalPlugins/termAssist/__init__.py:564
+#: globalPlugins/termAssist/__init__.py:578
 msgid "TermAssist: toggle the command finished sound"
 msgstr "TermAssist: เปิด/ปิดเสียงแจ้งคำสั่งเสร็จ"
 
-#: globalPlugins/termAssist/__init__.py:613
+#: globalPlugins/termAssist/__init__.py:627
 msgid "TermAssist diagnostics (copied)"
 msgstr "รายงานวินิจฉัย TermAssist (คัดลอกแล้ว)"
 
-#: globalPlugins/termAssist/__init__.py:570
+#: globalPlugins/termAssist/__init__.py:584
 msgid "TermAssist: diagnostics report"
 msgstr "TermAssist: รายงานวินิจฉัย"
 
-#: globalPlugins/termAssist/__init__.py:616
+#: globalPlugins/termAssist/__init__.py:630
 msgid "TermAssist: edit the current command line"
 msgstr "TermAssist: แก้ไขคำสั่งในบรรทัดปัจจุบัน"
 
-#: globalPlugins/termAssist/__init__.py:630
+#: globalPlugins/termAssist/__init__.py:644
 msgid "TermAssist: compose multi-line text or write a file"
 msgstr "TermAssist: เขียนข้อความหลายบรรทัดหรือเขียนไฟล์"
 
-#: globalPlugins/termAssist/__init__.py:644
+#: globalPlugins/termAssist/__init__.py:658
 msgid "TermAssist: command library"
 msgstr "TermAssist: คลังคำสั่ง"
 
-#: globalPlugins/termAssist/__init__.py:698
+#: globalPlugins/termAssist/__init__.py:724
 msgid "Service not installed"
 msgstr "ยังไม่ได้ติดตั้งบริการ"
 
-#: globalPlugins/termAssist/__init__.py:699
+#: globalPlugins/termAssist/__init__.py:725
 msgid "&Install"
 msgstr "&ติดตั้ง"
 
-#: globalPlugins/termAssist/__init__.py:699
+#: globalPlugins/termAssist/__init__.py:725
 msgid "&Use anyway"
 msgstr "&ใช้คำสั่งต่อ"
 
-#: globalPlugins/termAssist/__init__.py:699
+#: globalPlugins/termAssist/__init__.py:725
 msgid "Cancel"
 msgstr "ยกเลิก"
 
@@ -112,107 +112,107 @@ msgstr "ยกเลิก"
 msgid "Not in a terminal"
 msgstr "ไม่ได้อยู่ในเทอร์มินัล"
 
-#: globalPlugins/termAssist/__init__.py:354
+#: globalPlugins/termAssist/__init__.py:369
 msgid "No full-screen program detected"
 msgstr "ไม่พบโปรแกรมเต็มจอ"
 
-#: globalPlugins/termAssist/__init__.py:367
+#: globalPlugins/termAssist/__init__.py:382
 msgid "The terminal is not at a prompt; type the value instead"
 msgstr "เทอร์มินัลยังไม่อยู่ที่ prompt กรุณาพิมพ์ค่าเอง"
 
-#: globalPlugins/termAssist/__init__.py:397
+#: globalPlugins/termAssist/__init__.py:412
 msgid "No answer from the server"
 msgstr "เซิร์ฟเวอร์ไม่ตอบ"
 
-#: globalPlugins/termAssist/__init__.py:407
+#: globalPlugins/termAssist/__init__.py:422
 msgid "Password prompt, typing echo muted"
 msgstr "ป้อนรหัสผ่าน ปิดเสียงตัวอักษรที่พิมพ์แล้ว"
 
-#: globalPlugins/termAssist/__init__.py:459
+#: globalPlugins/termAssist/__init__.py:474
 msgid "No line"
 msgstr "ไม่มีบรรทัด"
 
-#: globalPlugins/termAssist/__init__.py:462
+#: globalPlugins/termAssist/__init__.py:477
 msgid "blank"
 msgstr "ว่าง"
 
-#: globalPlugins/termAssist/__init__.py:471
+#: globalPlugins/termAssist/__init__.py:486
 msgid "Nothing to copy"
 msgstr "ไม่มีข้อความให้คัดลอก"
 
-#: globalPlugins/termAssist/__init__.py:474
+#: globalPlugins/termAssist/__init__.py:489
 msgid "Copied: "
 msgstr "คัดลอกแล้ว: "
 
-#: globalPlugins/termAssist/__init__.py:482
+#: globalPlugins/termAssist/__init__.py:497
 msgid "Command line is empty"
 msgstr "บรรทัดคำสั่งว่าง"
 
-#: globalPlugins/termAssist/__init__.py:508
+#: globalPlugins/termAssist/__init__.py:523
 msgid "No command yet"
 msgstr "ยังไม่มีคำสั่ง"
 
-#: globalPlugins/termAssist/__init__.py:523
+#: globalPlugins/termAssist/__init__.py:538
 msgid "No output"
 msgstr "ไม่มีผลลัพธ์"
 
-#: globalPlugins/termAssist/__init__.py:535
+#: globalPlugins/termAssist/__init__.py:550
 msgid "No history"
 msgstr "ไม่มีประวัติ"
 
-#: globalPlugins/termAssist/__init__.py:551
+#: globalPlugins/termAssist/__init__.py:565
 msgid "Prompt not recognized"
 msgstr "ไม่รู้จักรูปแบบ prompt"
 
-#: globalPlugins/termAssist/__init__.py:554
+#: globalPlugins/termAssist/__init__.py:568
 msgid "command running"
 msgstr "คำสั่งกำลังทำงาน"
 
-#: globalPlugins/termAssist/__init__.py:568
+#: globalPlugins/termAssist/__init__.py:582
 msgid "Finished sound on"
 msgstr "เปิดเสียงแจ้งคำสั่งเสร็จ"
 
-#: globalPlugins/termAssist/__init__.py:568
+#: globalPlugins/termAssist/__init__.py:582
 msgid "Finished sound off"
 msgstr "ปิดเสียงแจ้งคำสั่งเสร็จ"
 
-#: globalPlugins/termAssist/__init__.py:684
+#: globalPlugins/termAssist/__init__.py:710
 msgid "Checking which services this server has"
 msgstr "กำลังตรวจว่าเครื่องนี้มีบริการอะไรบ้าง"
 
-#: globalPlugins/termAssist/__init__.py:702
+#: globalPlugins/termAssist/__init__.py:728
 msgid "Installing. Run Detect services again when it finishes."
 msgstr "กำลังติดตั้ง เมื่อเสร็จแล้วให้กดตรวจหาบริการในเครื่องอีกครั้ง"
 
-#: globalPlugins/termAssist/__init__.py:713
+#: globalPlugins/termAssist/__init__.py:739
 msgid "none"
 msgstr "ไม่มี"
 
-#: globalPlugins/termAssist/__init__.py:342
+#: globalPlugins/termAssist/__init__.py:357
 msgid "End"
 msgstr "จบเอกสาร"
 
-#: globalPlugins/termAssist/__init__.py:734
+#: globalPlugins/termAssist/__init__.py:760
 msgid "(Leave blank and press OK to choose from a list on the server)"
 msgstr "(เว้นว่างแล้วกด ตกลง เพื่อเลือกจากรายการบนเซิร์ฟเวอร์)"
 
-#: globalPlugins/termAssist/__init__.py:781
+#: globalPlugins/termAssist/__init__.py:807
 msgid "Confirm"
 msgstr "ยืนยัน"
 
-#: globalPlugins/termAssist/__init__.py:781
+#: globalPlugins/termAssist/__init__.py:807
 msgid "&Run"
 msgstr "&รัน"
 
-#: globalPlugins/termAssist/__init__.py:736
+#: globalPlugins/termAssist/__init__.py:762
 msgid "(Type the value. Press Cancel to stop.)"
 msgstr "(พิมพ์ค่าเอง หรือกด ยกเลิก เพื่อหยุด)"
 
-#: globalPlugins/termAssist/__init__.py:747
+#: globalPlugins/termAssist/__init__.py:773
 msgid "A value is required; command not sent"
 msgstr "ต้องกรอกค่า จึงยังไม่ส่งคำสั่ง"
 
-#: globalPlugins/termAssist/__init__.py:758
+#: globalPlugins/termAssist/__init__.py:784
 msgid "No items. "
 msgstr "ไม่พบรายการ "
 

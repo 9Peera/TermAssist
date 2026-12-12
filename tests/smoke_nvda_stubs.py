@@ -302,6 +302,32 @@ assert len(beeps) == n
 print("event-driven check ok")
 p._lastTextChange = 0.0  # let 1.5 s "pass" so the fallback timer checks again
 
+# Git Bash two-line prompt: "$" alone on the input line, user@host MINGW64 on the line above
+s.busy = False
+ad.screen = ["peera@PEERA-PC MINGW64 ~/termAssist (main)", "$ git status"]
+p._onTimer()
+p.script_readCommand(None)
+assert spoken[-1] == "git status", spoken[-1]
+p._decideGesture(gesture=KIG("enter"))
+assert s.busy and s.lastCommand == "git status"
+s.markTime -= 1
+ad.screen = ["peera@PEERA-PC MINGW64 ~/termAssist (main)", "$ git status", "On branch main", "nothing to commit",
+	"", "peera@PEERA-PC MINGW64 ~/termAssist (main)", "$"]
+beeps.clear()
+p._onTimer()
+assert not s.busy and 880 in beeps, "finish beep in Git Bash"
+assert p._lastOutput(s) == ["On branch main", "nothing to commit", ""], p._lastOutput(s)
+p.script_readLine(types.SimpleNamespace(mainKeyName="1"))
+assert spoken[-1] in ("ว่าง", "blank"), spoken[-1]
+p.script_readLine(types.SimpleNamespace(mainKeyName="2"))
+assert spoken[-1] == "nothing to commit", spoken[-1]
+assert p._host(s) == "PEERA-PC"
+# edit dialog gets the command without "$"
+ad.screen = ["peera@PEERA-PC MINGW64 ~/termAssist (main)", "$ git log --oneline"]
+_p, cmd = p._getDetector().split(ad.getCaretLine())
+assert cmd == "git log --oneline", cmd
+print("git bash two-line prompt ok")
+
 # send with replace line
 p._send(s, "df -h", run=True, replaceLine=True, command="df -h")
 assert sent[:3] == [("key", "control+e"), ("key", "control+u"), ("paste", "df -h")] and sent[3] == ("key", "enter"), sent

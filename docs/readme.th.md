@@ -12,6 +12,7 @@ TermAssist ช่วยให้ทำงานบนเซิร์ฟเวอ
 * PuTTY, KiTTY, PuTTYtel
 * PuTTY ที่ฝังอยู่ใน MTPuTTY และ SuperPuTTY
 * Windows Terminal และคอนโซลของ Windows (cmd, PowerShell) เช่น เมื่อใช้คำสั่ง `ssh`
+* Git Bash และ shell ที่ใช้ prompt สองบรรทัด (zsh, Starship)
 * MobaXterm และโปรแกรมอื่นที่เพิ่มชื่อไว้ในค่าตั้ง (แบบทดลอง)
 
 ## คำศัพท์พื้นฐาน

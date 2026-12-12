@@ -178,16 +178,31 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			log.debugWarning("TermAssist: getLines failed", exc_info=True)
 			return []
 
+	def _promptHeight(self, lines):
+		"""How many lines at the bottom belong to the prompt: 0, 1, or 2 for a two-line prompt
+		(user@host header above a bare "$" input line, as in Git Bash)."""
+		if not lines:
+			return 0
+		p, _cmd = self._getDetector().split(lines[-1])
+		if p is None:
+			return 0
+		if prompt.isBarePrompt(p) and len(lines) >= 2 and prompt.parseSession(lines[-2]):
+			return 2
+		return 1
+
 	def _linesAbovePrompt(self, s):
 		lines = self._screenLines(s)
-		if lines and self._getDetector().match(lines[-1]):
-			lines = lines[:-1]
-		return lines
+		h = self._promptHeight(lines)
+		return lines[: len(lines) - h] if h else lines
 
 	def _lastOutput(self, s):
 		lines = s.tracker.since(s.mark)
 		if lines and self._getDetector().match(lines[0]):
 			lines = lines[1:]
+		# Two-line prompt: the header of the new prompt was committed above the "$" line.
+		screen = self._screenLines(s)
+		if lines and self._promptHeight(screen) == 2 and lines[-1] == screen[-2]:
+			lines = lines[:-1]
 		return lines
 
 	def _send(self, s, text, run=False, replaceLine=False, command=None):
@@ -542,8 +557,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		if not s:
 			return
 		parts = []
-		p, _cmd = self._getDetector().split(s.adapter.getCaretLine())
-		info = prompt.parseSession(p or "")
+		info = self._promptInfo(s)
 		if info:
 			u, h, path = info
 			parts.append(tr(f"User {u}, host {h}", f"ผู้ใช้ {u} เครื่อง {h}") + (tr(f", folder {path}", f" โฟลเดอร์ {path}") if path else ""))
@@ -647,9 +661,21 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		if s:
 			self._openLibrary(s)
 
-	def _host(self, s):
+	def _promptInfo(self, s):
+		"""(user, host, path) from the prompt, or None.
+		For two-line prompts (Git Bash, zsh themes) the details are on the line above the input line."""
 		p, _cmd = self._getDetector().split(s.adapter.getCaretLine())
 		info = prompt.parseSession(p or "")
+		if info is None and prompt.isBarePrompt(p):
+			lines = self._screenLines(s)
+			for line in reversed(lines[-3:-1]):
+				info = prompt.parseSession(line)
+				if info:
+					break
+		return info
+
+	def _host(self, s):
+		info = self._promptInfo(s)
 		return info[1] if info else None
 
 	def _openLibrary(self, s, catId=None):

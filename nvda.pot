@@ -7,103 +7,103 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: globalPlugins/termAssist/__init__.py:448
+#: globalPlugins/termAssist/__init__.py:463
 msgid "Press NVDA+Control+Shift+P, then:"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:346
+#: globalPlugins/termAssist/__init__.py:361
 msgid "TermAssist: status of nano, vim, pager, top or htop"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:374
+#: globalPlugins/termAssist/__init__.py:389
 msgid "Getting the list from the server"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:428
+#: globalPlugins/termAssist/__init__.py:443
 msgid "Enter the TermAssist command layer"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:449
+#: globalPlugins/termAssist/__init__.py:464
 msgid "TermAssist help"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:444
+#: globalPlugins/termAssist/__init__.py:459
 msgid "TermAssist: list layer commands"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:476
+#: globalPlugins/termAssist/__init__.py:491
 msgid "TermAssist: read the current command"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:484
+#: globalPlugins/termAssist/__init__.py:499
 msgid "TermAssist: read the top line of the screen"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:491
+#: globalPlugins/termAssist/__init__.py:506
 msgid "TermAssist: read the bottom line of the screen"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:498
+#: globalPlugins/termAssist/__init__.py:513
 msgid "TermAssist: summary of the last command"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:525
+#: globalPlugins/termAssist/__init__.py:540
 msgid "Output: "
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:516
+#: globalPlugins/termAssist/__init__.py:531
 msgid "TermAssist: view output of the last command"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:537
+#: globalPlugins/termAssist/__init__.py:552
 msgid "Terminal history"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:528
+#: globalPlugins/termAssist/__init__.py:543
 msgid "TermAssist: view the whole output history"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:539
+#: globalPlugins/termAssist/__init__.py:554
 msgid "TermAssist: session information"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:564
+#: globalPlugins/termAssist/__init__.py:578
 msgid "TermAssist: toggle the command finished sound"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:613
+#: globalPlugins/termAssist/__init__.py:627
 msgid "TermAssist diagnostics (copied)"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:570
+#: globalPlugins/termAssist/__init__.py:584
 msgid "TermAssist: diagnostics report"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:616
+#: globalPlugins/termAssist/__init__.py:630
 msgid "TermAssist: edit the current command line"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:630
+#: globalPlugins/termAssist/__init__.py:644
 msgid "TermAssist: compose multi-line text or write a file"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:644
+#: globalPlugins/termAssist/__init__.py:658
 msgid "TermAssist: command library"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:698
+#: globalPlugins/termAssist/__init__.py:724
 msgid "Service not installed"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:699
+#: globalPlugins/termAssist/__init__.py:725
 msgid "&Install"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:699
+#: globalPlugins/termAssist/__init__.py:725
 msgid "&Use anyway"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:699
+#: globalPlugins/termAssist/__init__.py:725
 msgid "Cancel"
 msgstr ""
 
@@ -111,107 +111,107 @@ msgstr ""
 msgid "Not in a terminal"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:354
+#: globalPlugins/termAssist/__init__.py:369
 msgid "No full-screen program detected"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:367
+#: globalPlugins/termAssist/__init__.py:382
 msgid "The terminal is not at a prompt; type the value instead"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:397
+#: globalPlugins/termAssist/__init__.py:412
 msgid "No answer from the server"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:407
+#: globalPlugins/termAssist/__init__.py:422
 msgid "Password prompt, typing echo muted"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:459
+#: globalPlugins/termAssist/__init__.py:474
 msgid "No line"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:462
+#: globalPlugins/termAssist/__init__.py:477
 msgid "blank"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:471
+#: globalPlugins/termAssist/__init__.py:486
 msgid "Nothing to copy"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:474
+#: globalPlugins/termAssist/__init__.py:489
 msgid "Copied: "
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:482
+#: globalPlugins/termAssist/__init__.py:497
 msgid "Command line is empty"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:508
+#: globalPlugins/termAssist/__init__.py:523
 msgid "No command yet"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:523
+#: globalPlugins/termAssist/__init__.py:538
 msgid "No output"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:535
+#: globalPlugins/termAssist/__init__.py:550
 msgid "No history"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:551
+#: globalPlugins/termAssist/__init__.py:565
 msgid "Prompt not recognized"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:554
+#: globalPlugins/termAssist/__init__.py:568
 msgid "command running"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:568
+#: globalPlugins/termAssist/__init__.py:582
 msgid "Finished sound on"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:568
+#: globalPlugins/termAssist/__init__.py:582
 msgid "Finished sound off"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:684
+#: globalPlugins/termAssist/__init__.py:710
 msgid "Checking which services this server has"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:702
+#: globalPlugins/termAssist/__init__.py:728
 msgid "Installing. Run Detect services again when it finishes."
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:713
+#: globalPlugins/termAssist/__init__.py:739
 msgid "none"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:342
+#: globalPlugins/termAssist/__init__.py:357
 msgid "End"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:734
+#: globalPlugins/termAssist/__init__.py:760
 msgid "(Leave blank and press OK to choose from a list on the server)"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:781
+#: globalPlugins/termAssist/__init__.py:807
 msgid "Confirm"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:781
+#: globalPlugins/termAssist/__init__.py:807
 msgid "&Run"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:736
+#: globalPlugins/termAssist/__init__.py:762
 msgid "(Type the value. Press Cancel to stop.)"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:747
+#: globalPlugins/termAssist/__init__.py:773
 msgid "A value is required; command not sent"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:758
+#: globalPlugins/termAssist/__init__.py:784
 msgid "No items. "
 msgstr ""
 

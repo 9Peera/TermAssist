@@ -3,6 +3,8 @@
 import re
 
 # Matches common shell prompts. Named groups: prompt, cmd (cmd may be None).
+# Two-line prompts (Git Bash/MSYS2, many zsh and Starship themes) put user@host on the line above
+# and start the input line with a bare symbol: "$ git status", "❯ ls".
 #  user@host:~$ ls      root@srv:/etc#      [user@host dir]$      (venv) user@h:~/p$
 #  PS C:\Users\x>       C:\Windows>         mysql>   MariaDB [db]>   postgres=#
 DEFAULT_PROMPT = (
@@ -12,6 +14,7 @@ DEFAULT_PROMPT = (
 	r"|[A-Za-z]:\\[^>\n]*>"
 	r"|(?:mysql|MariaDB \[[^\]]*\])>"
 	r"|\w+=[#>]"
+	r"|[$❯➜λ]"
 	r")(?:\s(?P<cmd>.*))?$"
 )
 
@@ -25,7 +28,9 @@ ERROR_RE = re.compile(
 )
 
 SESSION_RE = re.compile(
-	r"(?P<user>[\w.\-]+)@(?P<host>[\w.\-]+)(?:[: ](?P<path>[^\s$#\]]*))?"
+	r"(?P<user>[\w.\-]+)@(?P<host>[\w.\-]+)"
+	r"(?:\s+(?:MINGW64|MINGW32|MSYS|UCRT64|CLANG64|CLANGARM64))?"  # Git Bash / MSYS2 environment name
+	r"(?:[: ](?P<path>[^\s$#\]]*))?"
 )
 
 
@@ -75,6 +80,11 @@ def hasError(lines):
 
 def countErrors(lines):
 	return sum(1 for l in lines if ERROR_RE.search(l))
+
+
+def isBarePrompt(promptText):
+	"""True for the input line of a two-line prompt ("$", "❯"), where user@host is on the line above."""
+	return bool(promptText) and len(promptText.strip()) == 1
 
 
 def parseSession(promptText):
