@@ -8,7 +8,7 @@
 * Windows calls use NVDA's typed `winBindings.user32` bindings (64-bit safe), with a ctypes fallback.
 * Key names in "Keys that clear the command line" are validated when saving settings.
 * New `tools/check_nvda_api.py` and a weekly GitHub workflow that checks every NVDA API the add-on uses against the latest stable NVDA and NVDA's development branch.
-* Git Bash and other two-line prompts (zsh, Starship): the input line starting with a bare `$` or `❯` is recognized, so editing a command (E) no longer includes `$`, the finished sound works, and the `user@host MINGW64` header line is skipped when reading lines and output.
+* Git Bash and other two-line prompts (zsh, Starship): the input line starting with a bare `$` or `❯` is recognized, so editing a command (E) no longer includes `$`, the finished sound works, and the `user@host MINGW64` header line and the empty line above it are skipped when reading lines and output.
 * Tested with NVDA 2026.3.2; all NVDA APIs used are present in 2026.1 and in the current development code (2027.2).
 
 ## 1.0.1 — 2026-11-11

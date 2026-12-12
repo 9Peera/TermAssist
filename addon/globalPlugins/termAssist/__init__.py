@@ -190,10 +190,20 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			return 2
 		return 1
 
+	@staticmethod
+	def _dropTrailingBlank(lines):
+		"""Empty lines right above the prompt are prompt spacing (Git Bash prints one), not output."""
+		end = len(lines)
+		while end and not lines[end - 1].strip():
+			end -= 1
+		return lines[:end]
+
 	def _linesAbovePrompt(self, s):
 		lines = self._screenLines(s)
 		h = self._promptHeight(lines)
-		return lines[: len(lines) - h] if h else lines
+		if not h:
+			return lines
+		return self._dropTrailingBlank(lines[: len(lines) - h])
 
 	def _lastOutput(self, s):
 		lines = s.tracker.since(s.mark)
@@ -203,7 +213,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		screen = self._screenLines(s)
 		if lines and self._promptHeight(screen) == 2 and lines[-1] == screen[-2]:
 			lines = lines[:-1]
-		return lines
+		return self._dropTrailingBlank(lines)
 
 	def _send(self, s, text, run=False, replaceLine=False, command=None):
 		c = settings.conf()

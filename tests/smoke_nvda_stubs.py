@@ -316,11 +316,11 @@ ad.screen = ["peera@PEERA-PC MINGW64 ~/termAssist (main)", "$ git status", "On b
 beeps.clear()
 p._onTimer()
 assert not s.busy and 880 in beeps, "finish beep in Git Bash"
-assert p._lastOutput(s) == ["On branch main", "nothing to commit", ""], p._lastOutput(s)
+assert p._lastOutput(s) == ["On branch main", "nothing to commit"], p._lastOutput(s)
 p.script_readLine(types.SimpleNamespace(mainKeyName="1"))
-assert spoken[-1] in ("ว่าง", "blank"), spoken[-1]
+assert spoken[-1] == "nothing to commit", spoken[-1]  # the blank spacing line is skipped
 p.script_readLine(types.SimpleNamespace(mainKeyName="2"))
-assert spoken[-1] == "nothing to commit", spoken[-1]
+assert spoken[-1] == "On branch main", spoken[-1]
 assert p._host(s) == "PEERA-PC"
 # edit dialog gets the command without "$"
 ad.screen = ["peera@PEERA-PC MINGW64 ~/termAssist (main)", "$ git log --oneline"]
