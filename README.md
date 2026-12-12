@@ -31,6 +31,10 @@ python tests/test_core.py          # logic tests
 python tests/smoke_nvda_stubs.py   # plugin smoke test with stubbed NVDA modules
 ```
 
+## NVDA compatibility / ความเข้ากันได้กับ NVDA
+
+`tools/check_nvda_api.py <nvda>/source` lists every NVDA module and symbol the add-on uses and checks it exists in that NVDA source tree. The **NVDA API check** workflow runs it weekly against the latest stable NVDA and NVDA's development branch, so API removals in an upcoming NVDA release show up before users are affected. When a new API-breaking NVDA release (20XX.1) reaches beta, test it and update `lastTestedNVDAVersion` in `addon/manifest.ini`.
+
 ## Translating / การแปล
 
 Strings are extracted to `nvda.pot` by `tools/i18n_extract.py`. Add `addon/locale/<lang>/LC_MESSAGES/nvda.po` for a new language.

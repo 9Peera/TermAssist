@@ -1,17 +1,11 @@
 # TermAssist — sending text and keys into the terminal
 # Author: Peera Pilarit
-import ctypes
-from ctypes import wintypes
-
 import api
 import core
 from keyboardHandler import KeyboardInputGesture
 from logHandler import log
 
-WM_CHAR = 0x0102
-_PostMessageW = ctypes.windll.user32.PostMessageW
-_PostMessageW.argtypes = [wintypes.HWND, wintypes.UINT, wintypes.WPARAM, wintypes.LPARAM]
-_PostMessageW.restype = wintypes.BOOL
+from . import winapi
 
 PASTE_KEY = "shift+insert"  # works in PuTTY, KiTTY, Windows Terminal and conhost
 
@@ -46,7 +40,7 @@ def _paste(text):
 
 def _type(hwnd, text):
 	for ch in text.replace("\r\n", "\n"):
-		_PostMessageW(hwnd, WM_CHAR, 13 if ch == "\n" else ord(ch), 0)
+		winapi.postChar(hwnd, 13 if ch == "\n" else ord(ch))
 
 
 def send(adapter, text, enter=False, clearKeys=None, method="paste", onEnter=None):

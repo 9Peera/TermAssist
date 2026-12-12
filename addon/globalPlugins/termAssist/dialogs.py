@@ -4,7 +4,7 @@ import ui
 import wx
 from gui import guiHelper
 
-from . import library
+from . import library, questions
 from .i18n import lang, tr
 
 RISK_TEXT = {
@@ -265,10 +265,10 @@ class PaletteDialog(wx.Dialog):
 		c = self._selected()
 		if not c or not c.custom:
 			return
-		if wx.MessageBox(
+		if not questions.confirmRisky(
 			tr(f"Delete '{c.label(self.lang)}'?", f"ลบ '{c.label(self.lang)}' หรือไม่"),
-			tr("Confirm", "ยืนยัน"), wx.YES_NO | wx.NO_DEFAULT, self,
-		) != wx.YES:
+			tr("Confirm", "ยืนยัน"), tr("&Delete", "&ลบ"), parent=self,
+		):
 			return
 		self.store.removeCustom(c.id)
 		self.lib.reloadCustom()

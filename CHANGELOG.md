@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.0 — 2026-12-12
+
+* Event-driven: the screen is checked when NVDA reports a text change in the focused terminal (`event_textChange`), batched over 120 ms, instead of every 400 ms. The timer is now only a backup (default 1 s) for background terminals, server lookups and terminals without events.
+* Password prompts: typed characters are held back in `event_typedCharacter`; NVDA's keyboard settings are no longer modified (they are now `TypingEcho` values, and changing them could be saved into a profile).
+* Questions (high-risk commands, install offer, delete, settings errors) use NVDA's `gui.message.MessageDialog`, with Cancel focused for risky actions.
+* Windows calls use NVDA's typed `winBindings.user32` bindings (64-bit safe), with a ctypes fallback.
+* Key names in "Keys that clear the command line" are validated when saving settings.
+* New `tools/check_nvda_api.py` and a weekly GitHub workflow that checks every NVDA API the add-on uses against the latest stable NVDA and NVDA's development branch.
+* Tested with NVDA 2026.3.2; all NVDA APIs used are present in 2026.1 and in the current development code (2027.2).
+
 ## 1.0.1 — 2026-11-11
 
 * Fixed: the add-on failed to start with `KeyError: 'termAssist'` when NVDA's configuration had no TermAssist section yet (for example after a fresh install or a configuration reset). The configuration section is now registered before anything reads it.

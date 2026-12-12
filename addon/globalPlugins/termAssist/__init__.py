@@ -7,7 +7,6 @@ import re
 import time
 
 import api
-import config
 import core
 import globalPluginHandler
 import globalVars
@@ -21,10 +20,14 @@ from logHandler import log
 from scriptHandler import script
 
 from . import confspec  # noqa: F401  must be first: registers config before anything reads it
-from . import adapters, dialogs, library, modal, profiles, prompt, sender, settings, tracker
+from . import adapters, dialogs, library, modal, profiles, prompt, questions, sender, settings, tracker
 from .i18n import lang, tr
 
 CATEGORY = "TermAssist"
+# Screen changes are handled when NVDA reports them (event_textChange), batched over this delay.
+CHECK_DELAY_MS = 120
+# Without a recent textChange event the fallback timer checks the focused terminal anyway.
+EVENT_FRESH_SECONDS = 1.5
 DATA_DIR = os.path.join(os.path.dirname(__file__), "data")
 
 LAYER_GESTURES = {f"kb:{d}": "readLine" for d in "123456789"}
@@ -109,7 +112,9 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		self._sessions = {}
 		self._focusSession = None
 		self._layerActive = False
-		self._pwSaved = None
+		self._pwActive = False  # at a password prompt: typed characters are not spoken
+		self._checkScheduled = False
+		self._lastTextChange = 0.0
 		self._detector = prompt.PromptDetector(settings.conf()["promptRegex"])
 		self._store = library.UserStore(os.path.join(globalVars.appArgs.configPath, "termAssist.json"))
 		self._lib = None
@@ -121,17 +126,19 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			inputCore.decide_executeGesture.register(self._decideGesture)
 		except AttributeError:
 			log.warning("TermAssist: decide_executeGesture not available; command tracking disabled")
+		# Fallback only: background terminals running a command, server lookups,
+		# and terminals that do not send textChange events.
+		self._interval = settings.conf()["pollInterval"]
 		self._timer = wx.Timer()
 		self._timer.Bind(wx.EVT_TIMER, self._onTimer)
-		self._timer.Start(settings.conf()["pollInterval"])
-		self._interval = settings.conf()["pollInterval"]
+		self._timer.Start(self._interval)
 
 	def terminate(self):
 		try:
 			self._timer.Stop()
 		except Exception:
 			pass
-		self._restorePasswordGuard()
+		self._pwActive = False
 		try:
 			inputCore.decide_executeGesture.unregister(self._decideGesture)
 		except Exception:
@@ -211,8 +218,41 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			self._focusSession = s
 		else:
 			self._focusSession = None
-			self._restorePasswordGuard()
+			self._pwActive = False
 		nextHandler()
+		if self._focusSession:
+			self._scheduleCheck()
+
+	def event_textChange(self, obj, nextHandler):
+		"""NVDA reports that terminal text changed: check the screen shortly after (batched)."""
+		nextHandler()
+		s = self._focusSession
+		if s and getattr(obj, "windowHandle", None) == s.adapter.hwnd:
+			self._lastTextChange = time.monotonic()
+			self._scheduleCheck()
+
+	def event_typedCharacter(self, obj, nextHandler, ch=None):
+		"""At a password prompt typed characters are not passed on, so NVDA does not speak them.
+		NVDA's own settings are never changed."""
+		if self._pwActive and self._focusSession:
+			return
+		nextHandler()
+
+	def _scheduleCheck(self):
+		if not self._checkScheduled:
+			self._checkScheduled = True
+			core.callLater(CHECK_DELAY_MS, self._runScheduledCheck)
+
+	def _runScheduledCheck(self):
+		self._checkScheduled = False
+		s = self._focusSession
+		if not s:
+			return
+		try:
+			self._poll(s, True, settings.conf())
+		except Exception:
+			log.debugWarning("TermAssist: screen check failed", exc_info=True)
+		self._checkFetch()
 
 	def _decideGesture(self, gesture=None, **kwargs):
 		try:
@@ -224,8 +264,9 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 				# Only an Enter typed at a shell prompt starts a new command.
 				# Enter at a password prompt, inside nano, or answering y/n keeps the current one.
 				p, cmd = self._getDetector().split(s.adapter.getCaretLine())
-				if p is not None and self._pwSaved is None:
+				if p is not None and not self._pwActive:
 					s.markCommand(cmd)
+				self._scheduleCheck()
 		except Exception:
 			log.debugWarning("TermAssist: decideGesture failed", exc_info=True)
 		return True
@@ -236,7 +277,8 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			self._interval = c["pollInterval"]
 			self._timer.Start(self._interval)
 		targets = []
-		if self._focusSession:
+		eventsFresh = time.monotonic() - self._lastTextChange < EVENT_FRESH_SECONDS
+		if self._focusSession and not eventsFresh:
 			targets.append(self._focusSession)
 		targets += [s for s in self._sessions.values() if s.busy and s is not self._focusSession]
 		if self._pending and self._pending["session"] not in targets:
@@ -346,7 +388,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 				self._lastFetch["error"] = info["error"]
 			wx.CallAfter(p["cb"], info["items"], info)
 			return
-		if self._pwSaved is not None:
+		if self._pwActive:
 			p["deadline"] += self._interval / 1000.0  # waiting for a sudo password
 		if time.monotonic() > p["deadline"]:
 			self._pending = None
@@ -358,23 +400,13 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 	# ------------------------------------------------------------ password guard
 	def _checkPassword(self, last, c):
 		isPw = c["passwordGuard"] and prompt.isPasswordPrompt(last)
-		if isPw and self._pwSaved is None:
-			kb = config.conf["keyboard"]
-			self._pwSaved = (kb["speakTypedCharacters"], kb["speakTypedWords"])
-			kb["speakTypedCharacters"] = False
-			kb["speakTypedWords"] = False
+		if isPw and not self._pwActive:
+			self._pwActive = True
 			tones.beep(660, 50)
 			core.callLater(90, tones.beep, 990, 50)
 			ui.message(tr("Password prompt, typing echo muted", "ป้อนรหัสผ่าน ปิดเสียงตัวอักษรที่พิมพ์แล้ว"))
-		elif not isPw and self._pwSaved is not None:
-			self._restorePasswordGuard()
-
-	def _restorePasswordGuard(self):
-		if self._pwSaved is None:
-			return
-		kb = config.conf["keyboard"]
-		kb["speakTypedCharacters"], kb["speakTypedWords"] = self._pwSaved
-		self._pwSaved = None
+		elif not isPw and self._pwActive:
+			self._pwActive = False
 
 	# ------------------------------------------------------------ layer
 	def getScript(self, gesture):
@@ -659,23 +691,18 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		name = self.lib.categoryName(pack["id"], L)
 		install = f"sudo apt install -y {pack['install']}"
 		msg = tr(
-			f"{name} was not found on {host} at the last check.\n\nInstall it now with:\n{install}\n\nYes: install. No: use the command anyway. Cancel: stop.",
-			f"ตรวจครั้งล่าสุดไม่พบ {name} บนเครื่อง {host}\n\nติดตั้งตอนนี้ด้วยคำสั่ง:\n{install}\n\nใช่: ติดตั้ง  ไม่: ใช้คำสั่งต่อ  ยกเลิก: หยุด",
+			f"{name} was not found on {host} at the last check.\n\nInstall it now with:\n{install}",
+			f"ตรวจครั้งล่าสุดไม่พบ {name} บนเครื่อง {host}\n\nติดตั้งตอนนี้ด้วยคำสั่ง:\n{install}",
 		)
-		dlg = wx.MessageDialog(gui.mainFrame, msg, tr("Service not installed", "ยังไม่ได้ติดตั้งบริการ"), wx.YES_NO | wx.CANCEL | wx.ICON_QUESTION)
-		try:
-			dlg.SetYesNoCancelLabels(tr("&Install", "&ติดตั้ง"), tr("&Use anyway", "&ใช้คำสั่งต่อ"), tr("Cancel", "ยกเลิก"))
-		except Exception:
-			pass
-
-		def done(res):
-			if res == wx.ID_YES:
-				ui.message(tr("Installing. Run Detect services again when it finishes.", "กำลังติดตั้ง เมื่อเสร็จแล้วให้กดตรวจหาบริการในเครื่องอีกครั้ง"))
-				self._send(s, install, run=True, command=install)
-			elif res == wx.ID_NO:
-				wx.CallAfter(self._fillParams, s, cmd, action)
-
-		modal.run(dlg, done)
+		answer = questions.askYesNoCancel(
+			msg, tr("Service not installed", "ยังไม่ได้ติดตั้งบริการ"),
+			tr("&Install", "&ติดตั้ง"), tr("&Use anyway", "&ใช้คำสั่งต่อ"), tr("Cancel", "ยกเลิก"),
+		)
+		if answer == "yes":
+			ui.message(tr("Installing. Run Detect services again when it finishes.", "กำลังติดตั้ง เมื่อเสร็จแล้วให้กดตรวจหาบริการในเครื่องอีกครั้ง"))
+			self._send(s, install, run=True, command=install)
+		elif answer == "no":
+			wx.CallAfter(self._fillParams, s, cmd, action)
 
 	def _detectServices(self, s, host):
 		def got(items, info=None):
@@ -751,8 +778,8 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 				return
 			if action == "run" and cmd.risk == "high":
 				msg = tr(f"This command is high risk:\n{text}\n\nRun it now?", f"คำสั่งนี้มีความเสี่ยงสูง:\n{text}\n\nต้องการรันทันทีหรือไม่")
-				dlg = wx.MessageDialog(gui.mainFrame, msg, tr("Confirm", "ยืนยัน"), wx.YES_NO | wx.NO_DEFAULT | wx.ICON_WARNING)
-				modal.run(dlg, lambda res: res == wx.ID_YES and self._send(s, text, run=True, command=text))
+				if questions.confirmRisky(msg, tr("Confirm", "ยืนยัน"), tr("&Run", "&รัน")):
+					self._send(s, text, run=True, command=text)
 				return
 			self._send(s, text, run=action == "run", command=text)
 

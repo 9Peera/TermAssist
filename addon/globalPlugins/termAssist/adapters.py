@@ -1,12 +1,12 @@
 # TermAssist — terminal adapters
 # Each adapter knows how to read lines from one family of terminal programs.
 # Author: Peera Pilarit
-import ctypes
-
 import controlTypes
 import textInfos
 from logHandler import log
 from NVDAObjects.behaviors import Terminal
+
+from . import winapi
 
 PUTTY_APPS = {"putty", "kitty", "kitty_portable", "kitty_nocompress", "puttytel", "putty-ng", "puttyng"}
 PUTTY_CLASSES = {"PuTTY", "KiTTY"}
@@ -61,7 +61,7 @@ class BaseAdapter:
 		return lines[-1] if lines else ""
 
 	def isAlive(self):
-		return bool(self.hwnd) and bool(ctypes.windll.user32.IsWindow(self.hwnd))
+		return winapi.isWindow(self.hwnd)
 
 
 class PuttyAdapter(BaseAdapter):

@@ -15,7 +15,7 @@ confspec = {
 	"sendMethod": 'option("paste", "type", default="paste")',
 	"clearLineKeys": 'string(default="control+e,control+u")',
 	"promptRegex": 'string(default="")',
-	"pollInterval": "integer(default=400, min=150, max=2000)",
+	"pollInterval": "integer(default=1000, min=250, max=5000)",
 	"historySize": "integer(default=5000, min=500, max=50000)",
 	"profileAnnounce": "boolean(default=True)",
 	"extraApps": 'string(default="mobaxterm")',

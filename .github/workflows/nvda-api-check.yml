@@ -1,0 +1,48 @@
+# Early warning for NVDA API changes.
+# Every week (and on every push) the add-on is checked against the latest stable NVDA release
+# and NVDA's development branch. A red "master" run means the next NVDA release removes or
+# renames something TermAssist uses — fix it before that NVDA version ships.
+# ตรวจทุกสัปดาห์ว่าฟังก์ชันของ NVDA ที่ TermAssist ใช้ ยังมีอยู่ใน NVDA รุ่นล่าสุดและรุ่นที่กำลังพัฒนา
+name: NVDA API check
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 2 * * 1"
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [stable, master]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Pick NVDA version
+        id: ref
+        run: |
+          if [ "${{ matrix.target }}" = "master" ]; then
+            echo "ref=master" >> "$GITHUB_OUTPUT"
+          else
+            ref=$(git ls-remote --tags https://github.com/nvaccess/nvda 'release-20*' \
+              | sed 's#.*refs/tags/##; /\^{}/d' | grep -E '^release-[0-9]{4}\.[0-9]+(\.[0-9]+)?$' \
+              | sort -V | tail -1)
+            echo "ref=$ref" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Get NVDA source (${{ steps.ref.outputs.ref }})
+        run: |
+          git clone --depth 1 --filter=blob:none --sparse --branch "${{ steps.ref.outputs.ref }}" \
+            https://github.com/nvaccess/nvda nvda
+          git -C nvda sparse-checkout set source
+
+      - name: Check NVDA API used by TermAssist
+        run: python tools/check_nvda_api.py nvda/source

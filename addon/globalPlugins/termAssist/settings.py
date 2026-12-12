@@ -4,8 +4,9 @@ import config
 import wx
 from gui import guiHelper, nvdaControls
 from gui.settingsDialogs import SettingsPanel
+from keyboardHandler import KeyboardInputGesture
 
-from . import prompt
+from . import prompt, questions
 from .i18n import tr
 
 from .confspec import SECTION, confspec, register
@@ -69,8 +70,11 @@ class TermAssistPanel(SettingsPanel):
 		)
 		self.extraApps.SetValue(c["extraApps"])
 		self.poll = h.addLabeledControl(
-			tr("Check the screen every (&milliseconds):", "ตรวจหน้าจอทุก ๆ (&มิลลิวินาที):"),
-			nvdaControls.SelectOnFocusSpinCtrl, min=150, max=2000, initial=c["pollInterval"],
+			tr(
+				"Backup screen check for background terminals (&milliseconds):",
+				"ตรวจหน้าจอสำรองสำหรับเทอร์มินัลเบื้องหลัง (&มิลลิวินาที):",
+			),
+			nvdaControls.SelectOnFocusSpinCtrl, min=250, max=5000, initial=c["pollInterval"],
 		)
 		self.hist = h.addLabeledControl(
 			tr("&History size (lines):", "ขนาด&ประวัติ (บรรทัด):"),
@@ -80,11 +84,14 @@ class TermAssistPanel(SettingsPanel):
 	def isValid(self):
 		pat = self.promptRe.GetValue().strip()
 		if pat and not prompt.isValidPattern(pat):
-			wx.MessageBox(
-				tr("The prompt regular expression is not valid.", "Regex ของ prompt ไม่ถูกต้อง"),
-				"TermAssist", wx.OK | wx.ICON_ERROR, self,
-			)
+			questions.alertError(tr("The prompt regular expression is not valid.", "Regex ของ prompt ไม่ถูกต้อง"), "TermAssist", self)
 			return False
+		for name in [k.strip() for k in self.clearKeys.GetValue().split(",") if k.strip()]:
+			try:
+				KeyboardInputGesture.fromName(name)
+			except Exception:
+				questions.alertError(tr(f"Unknown key name: {name}", f"ไม่รู้จักชื่อปุ่ม: {name}"), "TermAssist", self)
+				return False
 		return super().isValid()
 
 	def onSave(self):

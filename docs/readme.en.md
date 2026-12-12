@@ -1,8 +1,8 @@
 # TermAssist — terminal assistant
 
 * Author: Peera Pilarit
-* Version: 1.0.1
-* NVDA compatibility: 2026.1 and later (tested with 2026.3)
+* Version: 1.1.0
+* NVDA compatibility: 2026.1 and later (tested with 2026.3.2)
 * Source code and issues: https://github.com/9Peera/termAssist
 
 TermAssist makes working on Linux servers (such as Ubuntu) through a terminal program easier with NVDA: reading output, typing and editing commands, and finding common commands in a searchable Thai/English command library.

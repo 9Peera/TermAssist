@@ -95,6 +95,39 @@ modalResults = []
 gui = mod("gui", mainFrame=None, messageBox=lambda *a, **k: 2,
 	runScriptModalDialog=lambda d, cb: cb(modalResults.pop(0) if isinstance(d, MessageDialog) else 5100))
 gui.settingsDialogs = types.SimpleNamespace(NVDASettingsDialog=types.SimpleNamespace(categoryClasses=[]))
+class _RC:
+	OK, CANCEL, YES, NO = 5100, 5101, 5103, 5104
+
+
+class NVDAMessageDialog:
+	"""Stub of gui.message.MessageDialog. Answers come from modalResults (5103 = yes/ok, 5104 = no)."""
+	shown = []
+
+	def __init__(self, parent, message, caption="", dialogType=None, buttons=None):
+		self.message, self.buttons = message, buttons
+
+	def setButtonLabel(self, rc, label):
+		return self
+
+	def setDefaultFocus(self, rc):
+		self.defaultFocus = rc
+		return self
+
+	def ShowModal(self):
+		NVDAMessageDialog.shown.append(self.message)
+		r = modalResults.pop(0)
+		if self.buttons == "OK_CANCEL":
+			return _RC.OK if r == 5103 else _RC.CANCEL
+		return {5103: _RC.YES, 5104: _RC.NO}.get(r, _RC.CANCEL)
+
+	@classmethod
+	def alert(cls, message, caption="", parent=None):
+		cls.shown.append(message)
+
+
+mod("gui.message", MessageDialog=NVDAMessageDialog, ReturnCode=_RC,
+	DefaultButtonSet=types.SimpleNamespace(OK_CANCEL="OK_CANCEL", YES_NO_CANCEL="YES_NO_CANCEL"),
+	DialogType=types.SimpleNamespace(STANDARD=1, WARNING=2))
 mod("gui.guiHelper")
 mod("gui.nvdaControls")
 mod("gui.settingsDialogs", SettingsPanel=object)
@@ -198,7 +231,7 @@ s = termAssist.Session(ad, 5000)
 p._sessions[42] = s
 p._focusSession = s
 c = conf["termAssist"]
-assert c["language"] == "auto" and c["pollInterval"] == 400
+assert c["language"] == "auto" and c["pollInterval"] == 1000
 print("config section ok (registered before first read)")
 
 ad.screen = ["Welcome", "peera@srv:~$ ls -la"]
@@ -234,15 +267,40 @@ p.script_layer(None)
 p.getScript(G("kb:o", "o"))(G("kb:o", "o"))
 print(spoken[-1])
 
-# password guard
+# password guard: typed characters are swallowed (not passed to NVDA), NVDA settings untouched
+kbBefore = dict(conf["keyboard"])
 ad.screen = ["peera@srv:~$ sudo apt update", "[sudo] password for peera:"]
 p._onTimer()
-assert conf["keyboard"]["speakTypedCharacters"] is False
+assert p._pwActive
+passed = []
+p.event_typedCharacter(None, lambda: passed.append(1), ch="x")
+assert passed == [], "typed character must not reach NVDA at a password prompt"
 p._decideGesture(gesture=KIG("enter"))  # enter at password prompt must not re-mark
 ad.screen = ["peera@srv:~$ sudo apt update", "[sudo] password for peera:", "Hit:1 http://archive", "Reading"]
 p._onTimer()
-assert conf["keyboard"]["speakTypedCharacters"] is True
-print("password guard ok")
+assert not p._pwActive
+p.event_typedCharacter(None, lambda: passed.append(1), ch="y")
+assert passed == [1]
+assert dict(conf["keyboard"]) == kbBefore, "NVDA keyboard settings must not change"
+print("password guard ok (no config writes)")
+
+# event-driven: a textChange from the focused terminal triggers a check without the timer
+s.busy = False
+ad.screen = ["peera@srv:~$ uptime"]
+p._onTimer()
+p._decideGesture(gesture=KIG("enter"))
+assert s.busy
+s.markTime -= 1
+ad.screen = ["peera@srv:~$ uptime", " 10:00 up 3 days", "peera@srv:~$"]
+beeps.clear()
+p.event_textChange(types.SimpleNamespace(windowHandle=42), lambda: None)
+assert not s.busy and 880 in beeps, "done must be detected from the textChange event"
+p.event_textChange(types.SimpleNamespace(windowHandle=99), lambda: None)  # other window: ignored
+n = len(beeps)
+p._onTimer()  # events are fresh: the timer skips the focused terminal
+assert len(beeps) == n
+print("event-driven check ok")
+p._lastTextChange = 0.0  # let 1.5 s "pass" so the fallback timer checks again
 
 # send with replace line
 p._send(s, "df -h", run=True, replaceLine=True, command="df -h")
