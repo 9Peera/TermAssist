@@ -70,17 +70,11 @@ class TermAssistPanel(SettingsPanel):
 		)
 		self.extraApps.SetValue(c["extraApps"])
 		# --- Open terminal here
-		self.subModes = ["unset", "use", "ignore"]
-		self.subfolder = h.addLabeledControl(
-			tr("When a folder is selected in File Explorer, open the terminal &in:", "เมื่อเลือกโฟลเดอร์ย่อยไว้ใน File Explorer ให้เปิดเทอร์มินัล&ที่:"),
-			wx.Choice,
-			choices=[
-				tr("Ask the first time", "ถามครั้งแรกที่ใช้"),
-				tr("The selected folder", "โฟลเดอร์ที่เลือก"),
-				tr("The current folder", "โฟลเดอร์ปัจจุบัน"),
-			],
-		)
-		self.subfolder.SetSelection(self.subModes.index(c["launcherSubfolder"]))
+		self.useSelected = h.addItem(wx.CheckBox(self, label=tr(
+			"Open in the folder under the cursor in File Explorer instead of the open folder (&default of the checkbox)",
+			"เปิดที่โฟลเดอร์ที่เคอร์เซอร์อยู่ใน File Explorer แทนโฟลเดอร์ที่เปิดอยู่ (ค่า&เริ่มต้นของช่องติ๊ก)",
+		)))
+		self.useSelected.SetValue(c["launcherUseSelected"])
 		self.preferWT = h.addItem(wx.CheckBox(self, label=tr(
 			"Open Git Bash, MSYS2, Cygwin and WSL in &Windows Terminal when available",
 			"เปิด Git Bash, MSYS2, Cygwin และ WSL ใน &Windows Terminal เมื่อมีในเครื่อง",
@@ -128,7 +122,7 @@ class TermAssistPanel(SettingsPanel):
 		c["promptRegex"] = self.promptRe.GetValue().strip()
 		c["pollInterval"] = self.poll.GetValue()
 		c["extraApps"] = self.extraApps.GetValue().strip()
-		c["launcherSubfolder"] = self.subModes[self.subfolder.GetSelection()]
+		c["launcherUseSelected"] = self.useSelected.GetValue()
 		c["launcherPreferWT"] = self.preferWT.GetValue()
 		c["launcherShowLimited"] = self.showLimited.GetValue()
 		c["kittyPath"] = self.kittyPath.GetValue().strip().strip('"')

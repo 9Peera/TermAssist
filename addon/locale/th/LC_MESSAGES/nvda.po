@@ -108,39 +108,39 @@ msgstr "&ใช้คำสั่งต่อ"
 msgid "Cancel"
 msgstr "ยกเลิก"
 
-#: globalPlugins/termAssist/__init__.py:941
+#: globalPlugins/termAssist/__init__.py:924
 msgid "TermAssist: open a terminal in the current folder"
 msgstr "TermAssist: เปิดเทอร์มินัลที่โฟลเดอร์ปัจจุบัน"
 
-#: globalPlugins/termAssist/__init__.py:981
+#: globalPlugins/termAssist/__init__.py:961
 msgid "TermAssist: open the last used terminal in the current folder"
 msgstr "TermAssist: เปิดเทอร์มินัลที่ใช้ล่าสุดที่โฟลเดอร์ปัจจุบัน"
 
-#: globalPlugins/termAssist/__init__.py:986
+#: globalPlugins/termAssist/__init__.py:966
 msgid "TermAssist: open Command Prompt in the current folder"
 msgstr "TermAssist: เปิด Command Prompt ที่โฟลเดอร์ปัจจุบัน"
 
-#: globalPlugins/termAssist/__init__.py:990
+#: globalPlugins/termAssist/__init__.py:970
 msgid "TermAssist: open Windows PowerShell in the current folder"
 msgstr "TermAssist: เปิด Windows PowerShell ที่โฟลเดอร์ปัจจุบัน"
 
-#: globalPlugins/termAssist/__init__.py:994
+#: globalPlugins/termAssist/__init__.py:974
 msgid "TermAssist: open PowerShell 7 in the current folder"
 msgstr "TermAssist: เปิด PowerShell 7 ที่โฟลเดอร์ปัจจุบัน"
 
-#: globalPlugins/termAssist/__init__.py:998
+#: globalPlugins/termAssist/__init__.py:978
 msgid "TermAssist: open Windows Terminal in the current folder"
 msgstr "TermAssist: เปิด Windows Terminal ที่โฟลเดอร์ปัจจุบัน"
 
-#: globalPlugins/termAssist/__init__.py:1002
+#: globalPlugins/termAssist/__init__.py:982
 msgid "TermAssist: open Git Bash in the current folder"
 msgstr "TermAssist: เปิด Git Bash ที่โฟลเดอร์ปัจจุบัน"
 
-#: globalPlugins/termAssist/__init__.py:1006
+#: globalPlugins/termAssist/__init__.py:986
 msgid "TermAssist: open WSL (first Linux distribution) in the current folder"
 msgstr "TermAssist: เปิด WSL (Linux ตัวแรก) ที่โฟลเดอร์ปัจจุบัน"
 
-#: globalPlugins/termAssist/__init__.py:1010
+#: globalPlugins/termAssist/__init__.py:990
 msgid "TermAssist: open PuTTY"
 msgstr "TermAssist: เปิด PuTTY"
 
@@ -224,19 +224,7 @@ msgstr "กำลังติดตั้ง เมื่อเสร็จแ�
 msgid "none"
 msgstr "ไม่มี"
 
-#: globalPlugins/termAssist/__init__.py:910
-msgid "Selected folder"
-msgstr "โฟลเดอร์ที่เลือก"
-
-#: globalPlugins/termAssist/__init__.py:911
-msgid "&Selected folder"
-msgstr "โฟลเดอร์ที่&เลือก"
-
-#: globalPlugins/termAssist/__init__.py:911
-msgid "&Current folder"
-msgstr "โฟลเดอร์&ปัจจุบัน"
-
-#: globalPlugins/termAssist/__init__.py:933
+#: globalPlugins/termAssist/__init__.py:916
 msgid "Cancelled, or administrator rights were refused"
 msgstr "ยกเลิก หรือไม่ได้รับสิทธิ์ผู้ดูแลระบบ"
 
@@ -448,7 +436,7 @@ msgstr "เนื้อหาของ&ไฟล์"
 msgid "&Folder:"
 msgstr "&โฟลเดอร์:"
 
-#: globalPlugins/termAssist/launcherDialog.py:43
+#: globalPlugins/termAssist/launcherDialog.py:55
 msgid "&Program:"
 msgstr "โปร&แกรม:"
 
@@ -456,51 +444,51 @@ msgstr "โปร&แกรม:"
 msgid "TermAssist — Open terminal here"
 msgstr "TermAssist — เปิดเทอร์มินัลที่โฟลเดอร์"
 
-#: globalPlugins/termAssist/launcherDialog.py:47
+#: globalPlugins/termAssist/launcherDialog.py:59
 msgid "&Open"
 msgstr "เ&ปิด"
 
-#: globalPlugins/termAssist/launcherDialog.py:48
+#: globalPlugins/termAssist/launcherDialog.py:60
 msgid "Add my &own program..."
 msgstr "เพิ่มโปรแกรม&เอง..."
 
-#: globalPlugins/termAssist/launcherDialog.py:49
+#: globalPlugins/termAssist/launcherDialog.py:61
 msgid "&Remove"
 msgstr "ลบ&ออก"
 
-#: globalPlugins/termAssist/launcherDialog.py:50
+#: globalPlugins/termAssist/launcherDialog.py:62
 msgid "Find &new programs"
 msgstr "ตรวจหาโปรแกรม&ใหม่"
 
-#: globalPlugins/termAssist/launcherDialog.py:107
+#: globalPlugins/termAssist/launcherDialog.py:125
 msgid "Choose a folder"
 msgstr "เลือกโฟลเดอร์"
 
-#: globalPlugins/termAssist/launcherDialog.py:126
+#: globalPlugins/termAssist/launcherDialog.py:144
 msgid "Choose the program"
 msgstr "เลือกไฟล์โปรแกรม"
 
-#: globalPlugins/termAssist/launcherDialog.py:41
+#: globalPlugins/termAssist/launcherDialog.py:53
 msgid "&Browse..."
 msgstr "เ&ลือกโฟลเดอร์..."
 
-#: globalPlugins/termAssist/launcherDialog.py:44
+#: globalPlugins/termAssist/launcherDialog.py:56
 msgid "Open in &Windows Terminal (best for NVDA)"
 msgstr "เปิดใน &Windows Terminal (NVDA อ่านได้ดีที่สุด)"
 
-#: globalPlugins/termAssist/launcherDialog.py:45
+#: globalPlugins/termAssist/launcherDialog.py:57
 msgid "Run as &administrator"
 msgstr "เปิดแบบผู้ดูแล&ระบบ"
 
-#: globalPlugins/termAssist/launcherDialog.py:134
+#: globalPlugins/termAssist/launcherDialog.py:152
 msgid "Name shown in the list:"
 msgstr "ชื่อที่แสดงในรายการ:"
 
-#: globalPlugins/termAssist/launcherDialog.py:134
+#: globalPlugins/termAssist/launcherDialog.py:152
 msgid "Add program"
 msgstr "เพิ่มโปรแกรม"
 
-#: globalPlugins/termAssist/launcherDialog.py:140
+#: globalPlugins/termAssist/launcherDialog.py:158
 msgid ""
 "Arguments. Write {dir} where the folder goes, for example --cd=\"{dir}\". "
 "Leave empty to start in the folder:"
@@ -524,19 +512,15 @@ msgstr "&Regex ของ prompt แบบกำหนดเอง (ว่าง 
 msgid "Other terminal programs, experimental (app names, comma separated):"
 msgstr "โปรแกรมเทอร์มินัลอื่น แบบทดลอง (ชื่อแอป คั่นด้วยจุลภาค):"
 
-#: globalPlugins/termAssist/settings.py:75
-msgid "When a folder is selected in File Explorer, open the terminal &in:"
-msgstr "เมื่อเลือกโฟลเดอร์ย่อยไว้ใน File Explorer ให้เปิดเทอร์มินัล&ที่:"
-
-#: globalPlugins/termAssist/settings.py:94
+#: globalPlugins/termAssist/settings.py:88
 msgid "&KiTTY program file (if not found automatically):"
 msgstr "ไฟล์โปรแกรม &KiTTY (ถ้าหาไม่เจอเอง):"
 
-#: globalPlugins/termAssist/settings.py:97
+#: globalPlugins/termAssist/settings.py:91
 msgid "Backup screen check for background terminals (&milliseconds):"
 msgstr "ตรวจหน้าจอสำรองสำหรับเทอร์มินัลเบื้องหลัง (&มิลลิวินาที):"
 
-#: globalPlugins/termAssist/settings.py:104
+#: globalPlugins/termAssist/settings.py:98
 msgid "&History size (lines):"
 msgstr "ขนาด&ประวัติ (บรรทัด):"
 
@@ -564,7 +548,7 @@ msgstr "ปิดเสียงอ่านตัวอักษรที่พ
 msgid "Announce nano, vim and pager &status changes"
 msgstr "บอก&สถานะของ nano, vim และโหมดอ่านทีละหน้า"
 
-#: globalPlugins/termAssist/settings.py:111
+#: globalPlugins/termAssist/settings.py:105
 msgid "The prompt regular expression is not valid."
 msgstr "Regex ของ prompt ไม่ถูกต้อง"
 
@@ -576,25 +560,21 @@ msgstr "วางผ่านคลิปบอร์ด (Shift+Insert)"
 msgid "Type characters directly (PuTTY family only)"
 msgstr "พิมพ์ตัวอักษรโดยตรง (เฉพาะกลุ่ม PuTTY)"
 
+#: globalPlugins/termAssist/settings.py:73
+msgid ""
+"Open in the folder under the cursor in File Explorer instead of the open "
+"folder (&default of the checkbox)"
+msgstr ""
+"เปิดที่โฟลเดอร์ที่เคอร์เซอร์อยู่ใน File Explorer แทนโฟลเดอร์ที่เปิดอยู่ "
+"(ค่า&เริ่มต้นของช่องติ๊ก)"
+
 #: globalPlugins/termAssist/settings.py:78
-msgid "Ask the first time"
-msgstr "ถามครั้งแรกที่ใช้"
-
-#: globalPlugins/termAssist/settings.py:79
-msgid "The selected folder"
-msgstr "โฟลเดอร์ที่เลือก"
-
-#: globalPlugins/termAssist/settings.py:80
-msgid "The current folder"
-msgstr "โฟลเดอร์ปัจจุบัน"
-
-#: globalPlugins/termAssist/settings.py:84
 msgid ""
 "Open Git Bash, MSYS2, Cygwin and WSL in &Windows Terminal when available"
 msgstr ""
 "เปิด Git Bash, MSYS2, Cygwin และ WSL ใน &Windows Terminal เมื่อมีในเครื่อง"
 
-#: globalPlugins/termAssist/settings.py:89
+#: globalPlugins/termAssist/settings.py:83
 msgid ""
 "Show terminal programs NVDA can read only a &little (WezTerm, Alacritty, "
 "Tabby)"

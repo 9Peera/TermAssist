@@ -892,29 +892,12 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			return folders.FolderResult(self._lastFolder, "last")
 		return folders.FolderResult(home, "home")
 
-	def _resolveSubfolder(self, res):
-		"""A single folder selected in Explorer: ask the first time, then follow the saved choice."""
-		if not res.selectedFolder:
-			return res.path
-		c = settings.conf()
-		mode = c["launcherSubfolder"]
-		if mode == "unset":
-			sub = os.path.basename(res.selectedFolder.rstrip("\\/")) or res.selectedFolder
-			answer = questions.askYesNoCancel(
-				tr(
-					f"The folder {sub} is selected.\nOpen the terminal in the selected folder or in the current folder ({res.label})?\n\n"
-					"Your choice is remembered; change it in NVDA settings, TermAssist.",
-					f"เลือกโฟลเดอร์ {sub} ไว้อยู่\nจะเปิดเทอร์มินัลที่โฟลเดอร์ที่เลือก หรือที่โฟลเดอร์ปัจจุบัน ({res.label})\n\n"
-					"ระบบจะจำตัวเลือกนี้ไว้ เปลี่ยนได้ในค่าตั้ง NVDA หมวด TermAssist",
-				),
-				tr("Selected folder", "โฟลเดอร์ที่เลือก"),
-				tr("&Selected folder", "โฟลเดอร์ที่&เลือก"), tr("&Current folder", "โฟลเดอร์&ปัจจุบัน"), tr("Cancel", "ยกเลิก"),
-			)
-			if answer == "cancel":
-				return None
-			mode = "use" if answer == "yes" else "ignore"
-			c["launcherSubfolder"] = mode
-		return res.selectedFolder if mode == "use" else res.path
+	def _chooseFolder(self, res):
+		"""The open folder, or the folder under the cursor in Explorer when the setting asks for it.
+		Keyboard users always have the item under the cursor selected, so it is never used by default."""
+		if res.selectedFolder and settings.conf()["launcherUseSelected"]:
+			return res.selectedFolder
+		return res.path
 
 	def _launch(self, entry, folder, admin=False, inWT=False):
 		L = lang()
@@ -949,14 +932,12 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		res = self._currentFolder()
 		if res.note:
 			ui.message(tr(f"{res.note} is not a folder on disk; using your home folder", f"{res.note} ไม่ใช่โฟลเดอร์บนดิสก์ จะใช้โฟลเดอร์ผู้ใช้แทน"))
-		folder = self._resolveSubfolder(res)
-		if folder is None:
-			return
 		entries = self._launchEntries if self._launchEntries is not None else self._detectNow()
 		c = settings.conf()
 		dlg = launcherDialog.LauncherDialog(
-			gui.mainFrame, folder, entries, self._store,
+			gui.mainFrame, res.path, entries, self._store,
 			preferWT=c["launcherPreferWT"], showLimited=c["launcherShowLimited"], redetect=self._detectNow,
+			selectedFolder=res.selectedFolder, useSelected=c["launcherUseSelected"],
 		)
 
 		def done(resCode):
@@ -973,10 +954,9 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		if not entry:
 			ui.message(tr(f"{name} was not found on this computer", f"ไม่พบ {name} ในเครื่องนี้"))
 			return
-		folder = self._resolveSubfolder(self._currentFolder())
-		if folder is not None:
-			inWT = terminals.defaultInWT(entry, settings.conf()["launcherPreferWT"])
-			self._launch(entry, folder, inWT=inWT)
+		folder = self._chooseFolder(self._currentFolder())
+		inWT = terminals.defaultInWT(entry, settings.conf()["launcherPreferWT"])
+		self._launch(entry, folder, inWT=inWT)
 
 	@script(description=tr("TermAssist: open the last used terminal in the current folder", "TermAssist: เปิดเทอร์มินัลที่ใช้ล่าสุดที่โฟลเดอร์ปัจจุบัน"))
 	def script_openLastTerminalHere(self, gesture):

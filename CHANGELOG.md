@@ -6,7 +6,7 @@
 * Programs found automatically: Command Prompt, Windows PowerShell, PowerShell 7, Windows Terminal and every visible profile, Git Bash, MSYS2 (UCRT64, MINGW64, MSYS, CLANG64), Cygwin, each WSL distribution, Nushell, PuTTY and KiTTY (open the program or connect to a saved session), Cmder, ConEmu, Tabby, WezTerm, Alacritty, Visual Studio Developer Command Prompt and Developer PowerShell, VS Code, plus your own programs with `{dir}` in the arguments.
 * Git Bash, MSYS2, Cygwin, WSL and Nushell open inside Windows Terminal by default when it is installed (best NVDA reading); a checkbox switches per launch.
 * Run as administrator (UAC), keeping the folder even for cmd and PowerShell, which otherwise start in System32 when elevated.
-* A selected subfolder in File Explorer: asked the first time, then remembered (change in settings).
+* Always opens in the folder that is open in File Explorer. Keyboard users always have the item under the cursor selected, so that folder is only offered as a checkbox in the dialog ("Open in the selected folder instead"); a setting can make it checked by default.
 * Programs NVDA can read only a little (WezTerm, Alacritty, Tabby) are hidden unless enabled in settings.
 * Direct commands without the dialog (no default keys; assign in Input gestures): last used terminal, Command Prompt, Windows PowerShell, PowerShell 7, Windows Terminal, Git Bash, WSL, PuTTY.
 * Programs are detected in the background at start, so the dialog opens immediately.

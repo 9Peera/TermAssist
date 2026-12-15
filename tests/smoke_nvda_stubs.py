@@ -461,35 +461,32 @@ entries = TT.detect(types.SimpleNamespace(
 	reg=lambda *a: None, regSubkeys=lambda *a: [], run=lambda *a, **k: None, readText=lambda p: None, listdir=lambda p: []))
 p._launchEntries = entries
 
-# Explorer in front, one subfolder selected: asked the first time, then remembered
-foreground.windowClassName, foreground.windowHandle, foreground.name = "CabinetWClass", 77, "งาน ปี 2569"
+# Explorer in front, cursor on a subfolder (keyboard users always have it selected):
+# the OPEN folder is used, no question is asked, the subfolder is only offered as a checkbox.
+foreground.windowClassName, foreground.windowHandle, foreground.name = "CabinetWClass", 77, "Documents"
 F.explorerFolder = lambda hwnd, title: F.FolderResult(tmp, "explorer", selectedFolder=sub)
-assert c["launcherSubfolder"] == "unset"
 shownBefore = len(NVDAMessageDialog.shown)
-modalResults.append(5103)  # Selected folder
 res = p._currentFolder()
-assert res.path == tmp and p._resolveSubfolder(res) == sub
-assert c["launcherSubfolder"] == "use" and len(NVDAMessageDialog.shown) == shownBefore + 1
-assert p._resolveSubfolder(p._currentFolder()) == sub and len(NVDAMessageDialog.shown) == shownBefore + 1, "asked only once"
-c["launcherSubfolder"] = "ignore"
-assert p._resolveSubfolder(p._currentFolder()) == tmp
-c["launcherSubfolder"] = "unset"
-modalResults.append(5101)  # Cancel
-assert p._resolveSubfolder(p._currentFolder()) is None and c["launcherSubfolder"] == "unset"
-print("subfolder question ok")
+assert res.path == tmp and res.selectedFolder == sub
+assert p._chooseFolder(res) == tmp, "open folder by default"
+assert len(NVDAMessageDialog.shown) == shownBefore, "no question"
+c["launcherUseSelected"] = True
+assert p._chooseFolder(p._currentFolder()) == sub
+c["launcherUseSelected"] = False
+print("open folder by default ok")
 
 # dialog result -> launch -> spoken confirmation, last program remembered
 class FakeLauncher:
-	def __init__(self, parent, folder, ents, store, preferWT, showLimited, redetect):
-		FakeLauncher.args = (folder, [e.id for e in ents], preferWT, showLimited)
+	def __init__(self, parent, folder, ents, store, preferWT, showLimited, redetect, selectedFolder=None, useSelected=False):
+		FakeLauncher.args = (folder, [e.id for e in ents], preferWT, showLimited, selectedFolder, useSelected)
 		ps = next(e for e in ents if e.id == "powershell")
 		self.result = (ps, folder, False, False)
 
 LD.LauncherDialog = FakeLauncher
-c["launcherSubfolder"] = "ignore"
 p.script_openTerminalHere(None)
 target, admin = started[-1]
 assert FakeLauncher.args[0] == tmp and FakeLauncher.args[2] is True and FakeLauncher.args[3] is False
+assert FakeLauncher.args[4] == sub and FakeLauncher.args[5] is False, "subfolder offered, not used"
 assert target.file.endswith("powershell.exe") and "Set-Location -LiteralPath" in target.params and tmp in target.params
 assert spoken[-1] == "กำลังเปิด Windows PowerShell ที่ งาน ปี 2569", spoken[-1]
 assert p._store.data["lastLauncher"] == "powershell"
@@ -497,7 +494,7 @@ print("open here ok:", spoken[-1])
 
 # direct command and the last-used one
 p.script_openCmdHere(None)
-assert started[-1][0].params == f'/K cd /d "{tmp}"'
+assert started[-1][0].params == f'/K cd /d "{tmp}"', "direct command uses the open folder too"
 p.script_openLastTerminalHere(None)
 assert started[-1][0].file.endswith("cmd.exe")
 p.script_openGitBashHere(None)

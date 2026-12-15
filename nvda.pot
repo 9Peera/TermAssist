@@ -107,39 +107,39 @@ msgstr ""
 msgid "Cancel"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:941
+#: globalPlugins/termAssist/__init__.py:924
 msgid "TermAssist: open a terminal in the current folder"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:981
+#: globalPlugins/termAssist/__init__.py:961
 msgid "TermAssist: open the last used terminal in the current folder"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:986
+#: globalPlugins/termAssist/__init__.py:966
 msgid "TermAssist: open Command Prompt in the current folder"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:990
+#: globalPlugins/termAssist/__init__.py:970
 msgid "TermAssist: open Windows PowerShell in the current folder"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:994
+#: globalPlugins/termAssist/__init__.py:974
 msgid "TermAssist: open PowerShell 7 in the current folder"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:998
+#: globalPlugins/termAssist/__init__.py:978
 msgid "TermAssist: open Windows Terminal in the current folder"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:1002
+#: globalPlugins/termAssist/__init__.py:982
 msgid "TermAssist: open Git Bash in the current folder"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:1006
+#: globalPlugins/termAssist/__init__.py:986
 msgid "TermAssist: open WSL (first Linux distribution) in the current folder"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:1010
+#: globalPlugins/termAssist/__init__.py:990
 msgid "TermAssist: open PuTTY"
 msgstr ""
 
@@ -223,19 +223,7 @@ msgstr ""
 msgid "none"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:910
-msgid "Selected folder"
-msgstr ""
-
-#: globalPlugins/termAssist/__init__.py:911
-msgid "&Selected folder"
-msgstr ""
-
-#: globalPlugins/termAssist/__init__.py:911
-msgid "&Current folder"
-msgstr ""
-
-#: globalPlugins/termAssist/__init__.py:933
+#: globalPlugins/termAssist/__init__.py:916
 msgid "Cancelled, or administrator rights were refused"
 msgstr ""
 
@@ -447,7 +435,7 @@ msgstr ""
 msgid "&Folder:"
 msgstr ""
 
-#: globalPlugins/termAssist/launcherDialog.py:43
+#: globalPlugins/termAssist/launcherDialog.py:55
 msgid "&Program:"
 msgstr ""
 
@@ -455,51 +443,51 @@ msgstr ""
 msgid "TermAssist — Open terminal here"
 msgstr ""
 
-#: globalPlugins/termAssist/launcherDialog.py:47
+#: globalPlugins/termAssist/launcherDialog.py:59
 msgid "&Open"
 msgstr ""
 
-#: globalPlugins/termAssist/launcherDialog.py:48
+#: globalPlugins/termAssist/launcherDialog.py:60
 msgid "Add my &own program..."
 msgstr ""
 
-#: globalPlugins/termAssist/launcherDialog.py:49
+#: globalPlugins/termAssist/launcherDialog.py:61
 msgid "&Remove"
 msgstr ""
 
-#: globalPlugins/termAssist/launcherDialog.py:50
+#: globalPlugins/termAssist/launcherDialog.py:62
 msgid "Find &new programs"
 msgstr ""
 
-#: globalPlugins/termAssist/launcherDialog.py:107
+#: globalPlugins/termAssist/launcherDialog.py:125
 msgid "Choose a folder"
 msgstr ""
 
-#: globalPlugins/termAssist/launcherDialog.py:126
+#: globalPlugins/termAssist/launcherDialog.py:144
 msgid "Choose the program"
 msgstr ""
 
-#: globalPlugins/termAssist/launcherDialog.py:41
+#: globalPlugins/termAssist/launcherDialog.py:53
 msgid "&Browse..."
 msgstr ""
 
-#: globalPlugins/termAssist/launcherDialog.py:44
+#: globalPlugins/termAssist/launcherDialog.py:56
 msgid "Open in &Windows Terminal (best for NVDA)"
 msgstr ""
 
-#: globalPlugins/termAssist/launcherDialog.py:45
+#: globalPlugins/termAssist/launcherDialog.py:57
 msgid "Run as &administrator"
 msgstr ""
 
-#: globalPlugins/termAssist/launcherDialog.py:134
+#: globalPlugins/termAssist/launcherDialog.py:152
 msgid "Name shown in the list:"
 msgstr ""
 
-#: globalPlugins/termAssist/launcherDialog.py:134
+#: globalPlugins/termAssist/launcherDialog.py:152
 msgid "Add program"
 msgstr ""
 
-#: globalPlugins/termAssist/launcherDialog.py:140
+#: globalPlugins/termAssist/launcherDialog.py:158
 msgid ""
 "Arguments. Write {dir} where the folder goes, for example --cd=\"{dir}\". "
 "Leave empty to start in the folder:"
@@ -521,19 +509,15 @@ msgstr ""
 msgid "Other terminal programs, experimental (app names, comma separated):"
 msgstr ""
 
-#: globalPlugins/termAssist/settings.py:75
-msgid "When a folder is selected in File Explorer, open the terminal &in:"
-msgstr ""
-
-#: globalPlugins/termAssist/settings.py:94
+#: globalPlugins/termAssist/settings.py:88
 msgid "&KiTTY program file (if not found automatically):"
 msgstr ""
 
-#: globalPlugins/termAssist/settings.py:97
+#: globalPlugins/termAssist/settings.py:91
 msgid "Backup screen check for background terminals (&milliseconds):"
 msgstr ""
 
-#: globalPlugins/termAssist/settings.py:104
+#: globalPlugins/termAssist/settings.py:98
 msgid "&History size (lines):"
 msgstr ""
 
@@ -561,7 +545,7 @@ msgstr ""
 msgid "Announce nano, vim and pager &status changes"
 msgstr ""
 
-#: globalPlugins/termAssist/settings.py:111
+#: globalPlugins/termAssist/settings.py:105
 msgid "The prompt regular expression is not valid."
 msgstr ""
 
@@ -573,24 +557,18 @@ msgstr ""
 msgid "Type characters directly (PuTTY family only)"
 msgstr ""
 
+#: globalPlugins/termAssist/settings.py:73
+msgid ""
+"Open in the folder under the cursor in File Explorer instead of the open "
+"folder (&default of the checkbox)"
+msgstr ""
+
 #: globalPlugins/termAssist/settings.py:78
-msgid "Ask the first time"
-msgstr ""
-
-#: globalPlugins/termAssist/settings.py:79
-msgid "The selected folder"
-msgstr ""
-
-#: globalPlugins/termAssist/settings.py:80
-msgid "The current folder"
-msgstr ""
-
-#: globalPlugins/termAssist/settings.py:84
 msgid ""
 "Open Git Bash, MSYS2, Cygwin and WSL in &Windows Terminal when available"
 msgstr ""
 
-#: globalPlugins/termAssist/settings.py:89
+#: globalPlugins/termAssist/settings.py:83
 msgid ""
 "Show terminal programs NVDA can read only a &little (WezTerm, Alacritty, "
 "Tabby)"

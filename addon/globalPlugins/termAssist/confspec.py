@@ -20,7 +20,8 @@ confspec = {
 	"profileAnnounce": "boolean(default=True)",
 	"extraApps": 'string(default="mobaxterm")',
 	# Open terminal here
-	"launcherSubfolder": 'option("unset", "use", "ignore", default="unset")',
+	# Keyboard users always have the item under the cursor selected, so the open folder is the default.
+	"launcherUseSelected": "boolean(default=False)",
 	"launcherPreferWT": "boolean(default=True)",
 	"launcherShowLimited": "boolean(default=False)",
 	"kittyPath": 'string(default="")',

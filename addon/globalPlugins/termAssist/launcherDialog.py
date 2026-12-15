@@ -26,7 +26,7 @@ def _finish(dlg, sHelper, bHelper):
 class LauncherDialog(wx.Dialog):
 	"""Choose a program and open it in a folder. Result: (entry, folder, admin, inWT) or a custom-program change."""
 
-	def __init__(self, parent, folder, entries, store, preferWT, showLimited, redetect):
+	def __init__(self, parent, folder, entries, store, preferWT, showLimited, redetect, selectedFolder=None, useSelected=False):
 		super().__init__(parent, title=tr("TermAssist — Open terminal here", "TermAssist — เปิดเทอร์มินัลที่โฟลเดอร์"))
 		self.lang = lang()
 		self.store = store
@@ -38,6 +38,18 @@ class LauncherDialog(wx.Dialog):
 		s = guiHelper.BoxSizerHelper(self, orientation=wx.VERTICAL)
 		self.folder = s.addLabeledControl(tr("&Folder:", "&โฟลเดอร์:"), wx.TextCtrl, size=(560, -1))
 		self.folder.SetValue(folder)
+		self._openFolder = folder
+		self._selectedFolder = selectedFolder
+		self.useSelected = None
+		if selectedFolder:
+			name = os.path.basename(selectedFolder.rstrip("\\/")) or selectedFolder
+			self.useSelected = s.addItem(wx.CheckBox(self, label=tr(
+				f"Open in the &selected folder instead: {name}", f"เปิดในโฟลเดอร์ที่&เลือกแทน: {name}",
+			)))
+			self.useSelected.SetValue(useSelected)
+			self.useSelected.Bind(wx.EVT_CHECKBOX, self._onUseSelected)
+			if useSelected:
+				self.folder.SetValue(selectedFolder)
 		browse = s.addItem(wx.Button(self, label=tr("&Browse...", "เ&ลือกโฟลเดอร์...")))
 		browse.Bind(wx.EVT_BUTTON, self._onBrowse)
 		self.list = s.addLabeledControl(tr("&Program:", "โปร&แกรม:"), wx.ListBox, size=(560, 280))
@@ -99,9 +111,15 @@ class LauncherDialog(wx.Dialog):
 		if not (e and e.admin):
 			self.admin.SetValue(False)
 		self.delBtn.Enable(bool(e and e.group == "custom"))
-		self.folder.Enable(not (e and not e.usesFolder))
+		usesFolder = not (e and not e.usesFolder)
+		self.folder.Enable(usesFolder)
+		if self.useSelected:
+			self.useSelected.Enable(usesFolder)
 
 	# ---- actions
+	def _onUseSelected(self, evt):
+		self.folder.SetValue(self._selectedFolder if self.useSelected.GetValue() else self._openFolder)
+
 	def _onBrowse(self, evt):
 		start = self.folder.GetValue() if os.path.isdir(self.folder.GetValue()) else os.path.expanduser("~")
 		with wx.DirDialog(self, tr("Choose a folder", "เลือกโฟลเดอร์"), defaultPath=start) as d:

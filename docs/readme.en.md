@@ -56,7 +56,7 @@ Any other key leaves the layer with a low tone. Every command can also be given 
 
 ## Open terminal here (NVDA+Control+Shift+T)
 
-Works anywhere. The folder is the one open in File Explorer (Windows 11 tabs included), the desktop, or the current folder of a local cmd / PowerShell / Git Bash; otherwise the last Explorer folder or your home folder. If a single subfolder is selected in Explorer you are asked once whether to use it; the answer is remembered and can be changed in the settings.
+Works anywhere. The folder is the one open in File Explorer (Windows 11 tabs included), the desktop, or the current folder of a local cmd / PowerShell / Git Bash; otherwise the last Explorer folder or your home folder. If the cursor is on a subfolder in Explorer, the open folder is still used; tick **Open in the selected folder instead** in the dialog to use the subfolder.
 
 In the dialog:
 
