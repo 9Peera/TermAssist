@@ -1,7 +1,7 @@
 # TermAssist — terminal assistant
 
 * Author: Peera Pilarit
-* Version: 1.1.0
+* Version: 1.2.0
 * NVDA compatibility: 2026.1 and later (tested with 2026.3.2)
 * Source code and issues: https://github.com/9Peera/termAssist
 
@@ -53,6 +53,23 @@ In a terminal press **NVDA+Control+Shift+P** (a short beep), release all keys, t
 | Esc | Leave the layer |
 
 Any other key leaves the layer with a low tone. Every command can also be given a direct gesture in NVDA menu > Preferences > Input gestures > TermAssist.
+
+## Open terminal here (NVDA+Control+Shift+T)
+
+Works anywhere. The folder is the one open in File Explorer (Windows 11 tabs included), the desktop, or the current folder of a local cmd / PowerShell / Git Bash; otherwise the last Explorer folder or your home folder. If a single subfolder is selected in Explorer you are asked once whether to use it; the answer is remembered and can be changed in the settings.
+
+In the dialog:
+
+* Edit the folder or press **Browse**.
+* Choose a program. The last used one is first. Each item names its group and says if it is not yet tested with NVDA.
+* **Open in Windows Terminal** is on by default for Git Bash, MSYS2, Cygwin, WSL and Nushell when Windows Terminal is installed.
+* **Run as administrator** shows the UAC prompt and still opens in the folder.
+
+**Found automatically:** Command Prompt, Windows PowerShell, PowerShell 7, Windows Terminal (every profile), Git Bash, MSYS2, Cygwin, WSL distributions, Nushell, PuTTY and KiTTY (program or saved sessions), Cmder, ConEmu, Visual Studio developer prompts, VS Code. WezTerm, Alacritty and Tabby are hidden unless enabled, because NVDA can read them only a little.
+
+**Add my own program:** choose the program file, give it a name, and type the arguments with `{dir}` where the folder goes, for example `--cd="{dir}"`.
+
+**Direct commands** (assign keys in Input gestures): last used terminal, Command Prompt, Windows PowerShell, PowerShell 7, Windows Terminal, Git Bash, WSL, PuTTY.
 
 ## Sounds and automatic announcements
 

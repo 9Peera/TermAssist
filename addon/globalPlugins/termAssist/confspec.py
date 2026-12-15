@@ -19,6 +19,11 @@ confspec = {
 	"historySize": "integer(default=5000, min=500, max=50000)",
 	"profileAnnounce": "boolean(default=True)",
 	"extraApps": 'string(default="mobaxterm")',
+	# Open terminal here
+	"launcherSubfolder": 'option("unset", "use", "ignore", default="unset")',
+	"launcherPreferWT": "boolean(default=True)",
+	"launcherShowLimited": "boolean(default=False)",
+	"kittyPath": 'string(default="")',
 }
 
 

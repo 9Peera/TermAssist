@@ -8,211 +8,263 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: globalPlugins/termAssist/__init__.py:473
+#: globalPlugins/termAssist/__init__.py:479
 msgid "Press NVDA+Control+Shift+P, then:"
 msgstr "กด NVDA+Control+Shift+P แล้วกด:"
 
-#: globalPlugins/termAssist/__init__.py:371
+#: globalPlugins/termAssist/__init__.py:377
 msgid "TermAssist: status of nano, vim, pager, top or htop"
 msgstr "TermAssist: สถานะของ nano, vim, โหมดอ่านทีละหน้า, top หรือ htop"
 
-#: globalPlugins/termAssist/__init__.py:399
+#: globalPlugins/termAssist/__init__.py:405
 msgid "Getting the list from the server"
 msgstr "กำลังดึงรายการจากเซิร์ฟเวอร์"
 
-#: globalPlugins/termAssist/__init__.py:453
+#: globalPlugins/termAssist/__init__.py:459
 msgid "Enter the TermAssist command layer"
 msgstr "เข้าโหมดคำสั่ง TermAssist"
 
-#: globalPlugins/termAssist/__init__.py:474
+#: globalPlugins/termAssist/__init__.py:480
 msgid "TermAssist help"
 msgstr "ความช่วยเหลือ TermAssist"
 
-#: globalPlugins/termAssist/__init__.py:469
+#: globalPlugins/termAssist/__init__.py:475
 msgid "TermAssist: list layer commands"
 msgstr "TermAssist: แสดงปุ่มในโหมดคำสั่ง"
 
-#: globalPlugins/termAssist/__init__.py:501
+#: globalPlugins/termAssist/__init__.py:507
 msgid "TermAssist: read the current command"
 msgstr "TermAssist: อ่านคำสั่งในบรรทัดปัจจุบัน"
 
-#: globalPlugins/termAssist/__init__.py:509
+#: globalPlugins/termAssist/__init__.py:515
 msgid "TermAssist: read the top line of the screen"
 msgstr "TermAssist: อ่านบรรทัดบนสุดของหน้าจอ"
 
-#: globalPlugins/termAssist/__init__.py:516
+#: globalPlugins/termAssist/__init__.py:522
 msgid "TermAssist: read the bottom line of the screen"
 msgstr "TermAssist: อ่านบรรทัดล่างสุดของหน้าจอ"
 
-#: globalPlugins/termAssist/__init__.py:523
+#: globalPlugins/termAssist/__init__.py:529
 msgid "TermAssist: summary of the last command"
 msgstr "TermAssist: สรุปผลคำสั่งล่าสุด"
 
-#: globalPlugins/termAssist/__init__.py:550
+#: globalPlugins/termAssist/__init__.py:556
 msgid "Output: "
 msgstr "ผลลัพธ์: "
 
-#: globalPlugins/termAssist/__init__.py:541
+#: globalPlugins/termAssist/__init__.py:547
 msgid "TermAssist: view output of the last command"
 msgstr "TermAssist: ดูผลลัพธ์ของคำสั่งล่าสุด"
 
-#: globalPlugins/termAssist/__init__.py:562
+#: globalPlugins/termAssist/__init__.py:568
 msgid "Terminal history"
 msgstr "ประวัติเทอร์มินัล"
 
-#: globalPlugins/termAssist/__init__.py:553
+#: globalPlugins/termAssist/__init__.py:559
 msgid "TermAssist: view the whole output history"
 msgstr "TermAssist: ดูประวัติผลลัพธ์ทั้งหมด"
 
-#: globalPlugins/termAssist/__init__.py:564
+#: globalPlugins/termAssist/__init__.py:570
 msgid "TermAssist: session information"
 msgstr "TermAssist: ข้อมูลเซสชัน"
 
-#: globalPlugins/termAssist/__init__.py:588
+#: globalPlugins/termAssist/__init__.py:594
 msgid "TermAssist: toggle the command finished sound"
 msgstr "TermAssist: เปิด/ปิดเสียงแจ้งคำสั่งเสร็จ"
 
-#: globalPlugins/termAssist/__init__.py:637
+#: globalPlugins/termAssist/__init__.py:643
 msgid "TermAssist diagnostics (copied)"
 msgstr "รายงานวินิจฉัย TermAssist (คัดลอกแล้ว)"
 
-#: globalPlugins/termAssist/__init__.py:594
+#: globalPlugins/termAssist/__init__.py:600
 msgid "TermAssist: diagnostics report"
 msgstr "TermAssist: รายงานวินิจฉัย"
 
-#: globalPlugins/termAssist/__init__.py:640
+#: globalPlugins/termAssist/__init__.py:646
 msgid "TermAssist: edit the current command line"
 msgstr "TermAssist: แก้ไขคำสั่งในบรรทัดปัจจุบัน"
 
-#: globalPlugins/termAssist/__init__.py:654
+#: globalPlugins/termAssist/__init__.py:660
 msgid "TermAssist: compose multi-line text or write a file"
 msgstr "TermAssist: เขียนข้อความหลายบรรทัดหรือเขียนไฟล์"
 
-#: globalPlugins/termAssist/__init__.py:668
+#: globalPlugins/termAssist/__init__.py:674
 msgid "TermAssist: command library"
 msgstr "TermAssist: คลังคำสั่ง"
 
-#: globalPlugins/termAssist/__init__.py:734
+#: globalPlugins/termAssist/__init__.py:740
 msgid "Service not installed"
 msgstr "ยังไม่ได้ติดตั้งบริการ"
 
-#: globalPlugins/termAssist/__init__.py:735
+#: globalPlugins/termAssist/__init__.py:741
 msgid "&Install"
 msgstr "&ติดตั้ง"
 
-#: globalPlugins/termAssist/__init__.py:735
+#: globalPlugins/termAssist/__init__.py:741
 msgid "&Use anyway"
 msgstr "&ใช้คำสั่งต่อ"
 
-#: globalPlugins/termAssist/__init__.py:735
+#: globalPlugins/termAssist/__init__.py:741
 msgid "Cancel"
 msgstr "ยกเลิก"
 
-#: globalPlugins/termAssist/__init__.py:171
+#: globalPlugins/termAssist/__init__.py:941
+msgid "TermAssist: open a terminal in the current folder"
+msgstr "TermAssist: เปิดเทอร์มินัลที่โฟลเดอร์ปัจจุบัน"
+
+#: globalPlugins/termAssist/__init__.py:981
+msgid "TermAssist: open the last used terminal in the current folder"
+msgstr "TermAssist: เปิดเทอร์มินัลที่ใช้ล่าสุดที่โฟลเดอร์ปัจจุบัน"
+
+#: globalPlugins/termAssist/__init__.py:986
+msgid "TermAssist: open Command Prompt in the current folder"
+msgstr "TermAssist: เปิด Command Prompt ที่โฟลเดอร์ปัจจุบัน"
+
+#: globalPlugins/termAssist/__init__.py:990
+msgid "TermAssist: open Windows PowerShell in the current folder"
+msgstr "TermAssist: เปิด Windows PowerShell ที่โฟลเดอร์ปัจจุบัน"
+
+#: globalPlugins/termAssist/__init__.py:994
+msgid "TermAssist: open PowerShell 7 in the current folder"
+msgstr "TermAssist: เปิด PowerShell 7 ที่โฟลเดอร์ปัจจุบัน"
+
+#: globalPlugins/termAssist/__init__.py:998
+msgid "TermAssist: open Windows Terminal in the current folder"
+msgstr "TermAssist: เปิด Windows Terminal ที่โฟลเดอร์ปัจจุบัน"
+
+#: globalPlugins/termAssist/__init__.py:1002
+msgid "TermAssist: open Git Bash in the current folder"
+msgstr "TermAssist: เปิด Git Bash ที่โฟลเดอร์ปัจจุบัน"
+
+#: globalPlugins/termAssist/__init__.py:1006
+msgid "TermAssist: open WSL (first Linux distribution) in the current folder"
+msgstr "TermAssist: เปิด WSL (Linux ตัวแรก) ที่โฟลเดอร์ปัจจุบัน"
+
+#: globalPlugins/termAssist/__init__.py:1010
+msgid "TermAssist: open PuTTY"
+msgstr "TermAssist: เปิด PuTTY"
+
+#: globalPlugins/termAssist/__init__.py:177
 msgid "Not in a terminal"
 msgstr "ไม่ได้อยู่ในเทอร์มินัล"
 
-#: globalPlugins/termAssist/__init__.py:379
+#: globalPlugins/termAssist/__init__.py:385
 msgid "No full-screen program detected"
 msgstr "ไม่พบโปรแกรมเต็มจอ"
 
-#: globalPlugins/termAssist/__init__.py:392
+#: globalPlugins/termAssist/__init__.py:398
 msgid "The terminal is not at a prompt; type the value instead"
 msgstr "เทอร์มินัลยังไม่อยู่ที่ prompt กรุณาพิมพ์ค่าเอง"
 
-#: globalPlugins/termAssist/__init__.py:422
+#: globalPlugins/termAssist/__init__.py:428
 msgid "No answer from the server"
 msgstr "เซิร์ฟเวอร์ไม่ตอบ"
 
-#: globalPlugins/termAssist/__init__.py:432
+#: globalPlugins/termAssist/__init__.py:438
 msgid "Password prompt, typing echo muted"
 msgstr "ป้อนรหัสผ่าน ปิดเสียงตัวอักษรที่พิมพ์แล้ว"
 
-#: globalPlugins/termAssist/__init__.py:484
+#: globalPlugins/termAssist/__init__.py:490
 msgid "No line"
 msgstr "ไม่มีบรรทัด"
 
-#: globalPlugins/termAssist/__init__.py:487
+#: globalPlugins/termAssist/__init__.py:493
 msgid "blank"
 msgstr "ว่าง"
 
-#: globalPlugins/termAssist/__init__.py:496
+#: globalPlugins/termAssist/__init__.py:502
 msgid "Nothing to copy"
 msgstr "ไม่มีข้อความให้คัดลอก"
 
-#: globalPlugins/termAssist/__init__.py:499
+#: globalPlugins/termAssist/__init__.py:505
 msgid "Copied: "
 msgstr "คัดลอกแล้ว: "
 
-#: globalPlugins/termAssist/__init__.py:507
+#: globalPlugins/termAssist/__init__.py:513
 msgid "Command line is empty"
 msgstr "บรรทัดคำสั่งว่าง"
 
-#: globalPlugins/termAssist/__init__.py:533
+#: globalPlugins/termAssist/__init__.py:539
 msgid "No command yet"
 msgstr "ยังไม่มีคำสั่ง"
 
-#: globalPlugins/termAssist/__init__.py:548
+#: globalPlugins/termAssist/__init__.py:554
 msgid "No output"
 msgstr "ไม่มีผลลัพธ์"
 
-#: globalPlugins/termAssist/__init__.py:560
+#: globalPlugins/termAssist/__init__.py:566
 msgid "No history"
 msgstr "ไม่มีประวัติ"
 
-#: globalPlugins/termAssist/__init__.py:575
+#: globalPlugins/termAssist/__init__.py:581
 msgid "Prompt not recognized"
 msgstr "ไม่รู้จักรูปแบบ prompt"
 
-#: globalPlugins/termAssist/__init__.py:578
+#: globalPlugins/termAssist/__init__.py:584
 msgid "command running"
 msgstr "คำสั่งกำลังทำงาน"
 
-#: globalPlugins/termAssist/__init__.py:592
+#: globalPlugins/termAssist/__init__.py:598
 msgid "Finished sound on"
 msgstr "เปิดเสียงแจ้งคำสั่งเสร็จ"
 
-#: globalPlugins/termAssist/__init__.py:592
+#: globalPlugins/termAssist/__init__.py:598
 msgid "Finished sound off"
 msgstr "ปิดเสียงแจ้งคำสั่งเสร็จ"
 
-#: globalPlugins/termAssist/__init__.py:720
+#: globalPlugins/termAssist/__init__.py:726
 msgid "Checking which services this server has"
 msgstr "กำลังตรวจว่าเครื่องนี้มีบริการอะไรบ้าง"
 
-#: globalPlugins/termAssist/__init__.py:738
+#: globalPlugins/termAssist/__init__.py:744
 msgid "Installing. Run Detect services again when it finishes."
 msgstr "กำลังติดตั้ง เมื่อเสร็จแล้วให้กดตรวจหาบริการในเครื่องอีกครั้ง"
 
-#: globalPlugins/termAssist/__init__.py:749
+#: globalPlugins/termAssist/__init__.py:755
 msgid "none"
 msgstr "ไม่มี"
 
-#: globalPlugins/termAssist/__init__.py:367
+#: globalPlugins/termAssist/__init__.py:910
+msgid "Selected folder"
+msgstr "โฟลเดอร์ที่เลือก"
+
+#: globalPlugins/termAssist/__init__.py:911
+msgid "&Selected folder"
+msgstr "โฟลเดอร์ที่&เลือก"
+
+#: globalPlugins/termAssist/__init__.py:911
+msgid "&Current folder"
+msgstr "โฟลเดอร์&ปัจจุบัน"
+
+#: globalPlugins/termAssist/__init__.py:933
+msgid "Cancelled, or administrator rights were refused"
+msgstr "ยกเลิก หรือไม่ได้รับสิทธิ์ผู้ดูแลระบบ"
+
+#: globalPlugins/termAssist/__init__.py:373
 msgid "End"
 msgstr "จบเอกสาร"
 
-#: globalPlugins/termAssist/__init__.py:770
+#: globalPlugins/termAssist/__init__.py:776
 msgid "(Leave blank and press OK to choose from a list on the server)"
 msgstr "(เว้นว่างแล้วกด ตกลง เพื่อเลือกจากรายการบนเซิร์ฟเวอร์)"
 
-#: globalPlugins/termAssist/__init__.py:817
+#: globalPlugins/termAssist/__init__.py:823
 msgid "Confirm"
 msgstr "ยืนยัน"
 
-#: globalPlugins/termAssist/__init__.py:817
+#: globalPlugins/termAssist/__init__.py:823
 msgid "&Run"
 msgstr "&รัน"
 
-#: globalPlugins/termAssist/__init__.py:772
+#: globalPlugins/termAssist/__init__.py:778
 msgid "(Type the value. Press Cancel to stop.)"
 msgstr "(พิมพ์ค่าเอง หรือกด ยกเลิก เพื่อหยุด)"
 
-#: globalPlugins/termAssist/__init__.py:783
+#: globalPlugins/termAssist/__init__.py:789
 msgid "A value is required; command not sent"
 msgstr "ต้องกรอกค่า จึงยังไม่ส่งคำสั่ง"
 
-#: globalPlugins/termAssist/__init__.py:794
+#: globalPlugins/termAssist/__init__.py:800
 msgid "No items. "
 msgstr "ไม่พบรายการ "
 
@@ -392,6 +444,70 @@ msgstr "&คำสั่ง (แต่ละบรรทัดคือหนึ
 msgid "Content of a &file"
 msgstr "เนื้อหาของ&ไฟล์"
 
+#: globalPlugins/termAssist/launcherDialog.py:39
+msgid "&Folder:"
+msgstr "&โฟลเดอร์:"
+
+#: globalPlugins/termAssist/launcherDialog.py:43
+msgid "&Program:"
+msgstr "โปร&แกรม:"
+
+#: globalPlugins/termAssist/launcherDialog.py:30
+msgid "TermAssist — Open terminal here"
+msgstr "TermAssist — เปิดเทอร์มินัลที่โฟลเดอร์"
+
+#: globalPlugins/termAssist/launcherDialog.py:47
+msgid "&Open"
+msgstr "เ&ปิด"
+
+#: globalPlugins/termAssist/launcherDialog.py:48
+msgid "Add my &own program..."
+msgstr "เพิ่มโปรแกรม&เอง..."
+
+#: globalPlugins/termAssist/launcherDialog.py:49
+msgid "&Remove"
+msgstr "ลบ&ออก"
+
+#: globalPlugins/termAssist/launcherDialog.py:50
+msgid "Find &new programs"
+msgstr "ตรวจหาโปรแกรม&ใหม่"
+
+#: globalPlugins/termAssist/launcherDialog.py:107
+msgid "Choose a folder"
+msgstr "เลือกโฟลเดอร์"
+
+#: globalPlugins/termAssist/launcherDialog.py:126
+msgid "Choose the program"
+msgstr "เลือกไฟล์โปรแกรม"
+
+#: globalPlugins/termAssist/launcherDialog.py:41
+msgid "&Browse..."
+msgstr "เ&ลือกโฟลเดอร์..."
+
+#: globalPlugins/termAssist/launcherDialog.py:44
+msgid "Open in &Windows Terminal (best for NVDA)"
+msgstr "เปิดใน &Windows Terminal (NVDA อ่านได้ดีที่สุด)"
+
+#: globalPlugins/termAssist/launcherDialog.py:45
+msgid "Run as &administrator"
+msgstr "เปิดแบบผู้ดูแล&ระบบ"
+
+#: globalPlugins/termAssist/launcherDialog.py:134
+msgid "Name shown in the list:"
+msgstr "ชื่อที่แสดงในรายการ:"
+
+#: globalPlugins/termAssist/launcherDialog.py:134
+msgid "Add program"
+msgstr "เพิ่มโปรแกรม"
+
+#: globalPlugins/termAssist/launcherDialog.py:140
+msgid ""
+"Arguments. Write {dir} where the folder goes, for example --cd=\"{dir}\". "
+"Leave empty to start in the folder:"
+msgstr ""
+"อาร์กิวเมนต์ ใช้ {dir} แทนตำแหน่งโฟลเดอร์ เช่น --cd=\"{dir}\" "
+"หรือเว้นว่างเพื่อเริ่มที่โฟลเดอร์:"
+
 #: globalPlugins/termAssist/settings.py:54
 msgid "&Method for sending text:"
 msgstr "วิธี&ส่งข้อความเข้าเทอร์มินัล:"
@@ -408,11 +524,19 @@ msgstr "&Regex ของ prompt แบบกำหนดเอง (ว่าง 
 msgid "Other terminal programs, experimental (app names, comma separated):"
 msgstr "โปรแกรมเทอร์มินัลอื่น แบบทดลอง (ชื่อแอป คั่นด้วยจุลภาค):"
 
-#: globalPlugins/termAssist/settings.py:73
+#: globalPlugins/termAssist/settings.py:75
+msgid "When a folder is selected in File Explorer, open the terminal &in:"
+msgstr "เมื่อเลือกโฟลเดอร์ย่อยไว้ใน File Explorer ให้เปิดเทอร์มินัล&ที่:"
+
+#: globalPlugins/termAssist/settings.py:94
+msgid "&KiTTY program file (if not found automatically):"
+msgstr "ไฟล์โปรแกรม &KiTTY (ถ้าหาไม่เจอเอง):"
+
+#: globalPlugins/termAssist/settings.py:97
 msgid "Backup screen check for background terminals (&milliseconds):"
 msgstr "ตรวจหน้าจอสำรองสำหรับเทอร์มินัลเบื้องหลัง (&มิลลิวินาที):"
 
-#: globalPlugins/termAssist/settings.py:80
+#: globalPlugins/termAssist/settings.py:104
 msgid "&History size (lines):"
 msgstr "ขนาด&ประวัติ (บรรทัด):"
 
@@ -440,7 +564,7 @@ msgstr "ปิดเสียงอ่านตัวอักษรที่พ
 msgid "Announce nano, vim and pager &status changes"
 msgstr "บอก&สถานะของ nano, vim และโหมดอ่านทีละหน้า"
 
-#: globalPlugins/termAssist/settings.py:87
+#: globalPlugins/termAssist/settings.py:111
 msgid "The prompt regular expression is not valid."
 msgstr "Regex ของ prompt ไม่ถูกต้อง"
 
@@ -451,3 +575,28 @@ msgstr "วางผ่านคลิปบอร์ด (Shift+Insert)"
 #: globalPlugins/termAssist/settings.py:58
 msgid "Type characters directly (PuTTY family only)"
 msgstr "พิมพ์ตัวอักษรโดยตรง (เฉพาะกลุ่ม PuTTY)"
+
+#: globalPlugins/termAssist/settings.py:78
+msgid "Ask the first time"
+msgstr "ถามครั้งแรกที่ใช้"
+
+#: globalPlugins/termAssist/settings.py:79
+msgid "The selected folder"
+msgstr "โฟลเดอร์ที่เลือก"
+
+#: globalPlugins/termAssist/settings.py:80
+msgid "The current folder"
+msgstr "โฟลเดอร์ปัจจุบัน"
+
+#: globalPlugins/termAssist/settings.py:84
+msgid ""
+"Open Git Bash, MSYS2, Cygwin and WSL in &Windows Terminal when available"
+msgstr ""
+"เปิด Git Bash, MSYS2, Cygwin และ WSL ใน &Windows Terminal เมื่อมีในเครื่อง"
+
+#: globalPlugins/termAssist/settings.py:89
+msgid ""
+"Show terminal programs NVDA can read only a &little (WezTerm, Alacritty, "
+"Tabby)"
+msgstr ""
+"แสดงโปรแกรมเทอร์มินัลที่ NVDA อ่านได้&จำกัด (WezTerm, Alacritty, Tabby)"

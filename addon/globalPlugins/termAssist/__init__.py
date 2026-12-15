@@ -4,6 +4,7 @@
 import functools
 import os
 import re
+import threading
 import time
 
 import api
@@ -20,7 +21,7 @@ from logHandler import log
 from scriptHandler import script
 
 from . import confspec  # noqa: F401  must be first: registers config before anything reads it
-from . import adapters, dialogs, library, modal, profiles, prompt, questions, sender, settings, tracker
+from . import adapters, dialogs, folders, launch, launcherDialog, library, modal, profiles, prompt, questions, sender, settings, terminals, tracker
 from .i18n import lang, tr
 
 CATEGORY = "TermAssist"
@@ -67,6 +68,7 @@ HELP = [
 	("D", "Diagnostics report (copied to clipboard)", "รายงานวินิจฉัย (คัดลอกไปคลิปบอร์ด)"),
 	("H", "This help", "ความช่วยเหลือนี้"),
 	("Esc", "Leave the layer", "ออกจากโหมดคำสั่ง"),
+	("NVDA+Control+Shift+T", "Anywhere: open a terminal in the current folder", "ใช้ได้ทุกที่: เปิดเทอร์มินัลที่โฟลเดอร์ปัจจุบัน"),
 ]
 
 
@@ -121,6 +123,9 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		self._pending = None  # running server lookup
 		self._fetchSeq = 0
 		self._lastFetch = None
+		self._launchEntries = None  # detected terminal programs (filled in the background)
+		self._detecting = False
+		self._lastFolder = None  # last folder found in File Explorer
 		gui.settingsDialogs.NVDASettingsDialog.categoryClasses.append(settings.TermAssistPanel)
 		try:
 			inputCore.decide_executeGesture.register(self._decideGesture)
@@ -132,6 +137,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		self._timer = wx.Timer()
 		self._timer.Bind(wx.EVT_TIMER, self._onTimer)
 		self._timer.Start(self._interval)
+		core.callLater(4000, self._detectInBackground)
 
 	def terminate(self):
 		try:
@@ -820,6 +826,190 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			self._send(s, text, run=action == "run", command=text)
 
 		ask(0)
+
+
+	# ------------------------------------------------------------ open terminal here
+	def _detectArgs(self):
+		return {
+			"customPrograms": [dict(p) for p in self._store.data.get("launchers", [])],
+			"kittyPath": settings.conf()["kittyPath"],
+		}
+
+	def _detectNow(self):
+		"""Find installed programs (blocking). Used by the dialog's "Find new programs" button."""
+		try:
+			self._launchEntries = terminals.detect(terminals.Probe(), **self._detectArgs())
+		except Exception:
+			log.error("TermAssist: program detection failed", exc_info=True)
+			self._launchEntries = self._launchEntries or []
+		return self._launchEntries
+
+	def _detectInBackground(self):
+		"""Registry, files and `wsl -l` can take a moment: look them up off the GUI thread once at start."""
+		if self._detecting:
+			return
+		self._detecting = True
+		args = self._detectArgs()  # read settings on the GUI thread
+
+		def work():
+			try:
+				entries = terminals.detect(terminals.Probe(), **args)
+			except Exception:
+				log.error("TermAssist: program detection failed", exc_info=True)
+				entries = None
+
+			def done():
+				self._detecting = False
+				if entries is not None:
+					self._launchEntries = entries
+
+			wx.CallAfter(done)
+
+		threading.Thread(target=work, name="TermAssist program detection", daemon=True).start()
+
+	def _currentFolder(self):
+		"""FolderResult for where the user is: File Explorer, the desktop, a local terminal, or a fallback."""
+		home = os.path.expanduser("~")
+		fg = api.getForegroundObject()
+		cls = getattr(fg, "windowClassName", "") or ""
+		try:
+			if cls in folders.EXPLORER_CLASSES:
+				res = folders.explorerFolder(fg.windowHandle, fg.name)
+				if res:
+					if res.kind == "explorer":
+						self._lastFolder = res.path
+					return res
+			elif cls in folders.DESKTOP_CLASSES:
+				return folders.desktopFolder()
+		except Exception:
+			log.debugWarning("TermAssist: reading the Explorer folder failed", exc_info=True)
+		s = self._focusSession
+		if s:
+			path = folders.folderFromPromptLines(self._screenLines(s)[-4:], home)
+			if path and os.path.isdir(path):
+				return folders.FolderResult(path, "terminal")
+		if self._lastFolder and os.path.isdir(self._lastFolder):
+			return folders.FolderResult(self._lastFolder, "last")
+		return folders.FolderResult(home, "home")
+
+	def _resolveSubfolder(self, res):
+		"""A single folder selected in Explorer: ask the first time, then follow the saved choice."""
+		if not res.selectedFolder:
+			return res.path
+		c = settings.conf()
+		mode = c["launcherSubfolder"]
+		if mode == "unset":
+			sub = os.path.basename(res.selectedFolder.rstrip("\\/")) or res.selectedFolder
+			answer = questions.askYesNoCancel(
+				tr(
+					f"The folder {sub} is selected.\nOpen the terminal in the selected folder or in the current folder ({res.label})?\n\n"
+					"Your choice is remembered; change it in NVDA settings, TermAssist.",
+					f"เลือกโฟลเดอร์ {sub} ไว้อยู่\nจะเปิดเทอร์มินัลที่โฟลเดอร์ที่เลือก หรือที่โฟลเดอร์ปัจจุบัน ({res.label})\n\n"
+					"ระบบจะจำตัวเลือกนี้ไว้ เปลี่ยนได้ในค่าตั้ง NVDA หมวด TermAssist",
+				),
+				tr("Selected folder", "โฟลเดอร์ที่เลือก"),
+				tr("&Selected folder", "โฟลเดอร์ที่&เลือก"), tr("&Current folder", "โฟลเดอร์&ปัจจุบัน"), tr("Cancel", "ยกเลิก"),
+			)
+			if answer == "cancel":
+				return None
+			mode = "use" if answer == "yes" else "ignore"
+			c["launcherSubfolder"] = mode
+		return res.selectedFolder if mode == "use" else res.path
+
+	def _launch(self, entry, folder, admin=False, inWT=False):
+		L = lang()
+		target = entry.launch(folder, inWT=inWT)
+		code = launch.start(target, admin=admin)
+		if code == 0:
+			self._store.data["lastLauncher"] = entry.id
+			self._store.save()
+			where = os.path.basename(folder.rstrip("\\/")) or folder
+			msg = tr(f"Opening {entry.label(L)}", f"กำลังเปิด {entry.label(L)}")
+			if entry.usesFolder:
+				msg += tr(f" in {where}", f" ที่ {where}")
+			ui.message(msg)
+			return True
+		if code == launch.ERR_ACCESS_DENIED and admin:
+			ui.message(tr("Cancelled, or administrator rights were refused", "ยกเลิก หรือไม่ได้รับสิทธิ์ผู้ดูแลระบบ"))
+		elif code in (launch.ERR_FILE_NOT_FOUND, launch.ERR_PATH_NOT_FOUND):
+			ui.message(tr(f"Program not found: {target.file}. Use Find new programs.", f"ไม่พบโปรแกรม: {target.file} ลองกดตรวจหาโปรแกรมใหม่"))
+		else:
+			ui.message(tr(f"Could not open {entry.label(L)} (error {code})", f"เปิด {entry.label(L)} ไม่สำเร็จ (รหัส {code})"))
+		return False
+
+	@script(
+		description=tr("TermAssist: open a terminal in the current folder", "TermAssist: เปิดเทอร์มินัลที่โฟลเดอร์ปัจจุบัน"),
+		gesture="kb:NVDA+control+shift+t",
+	)
+	def script_openTerminalHere(self, gesture):
+		# Dialogs are shown after the script returns, not inside it.
+		wx.CallAfter(self._openTerminalFlow)
+
+	def _openTerminalFlow(self):
+		res = self._currentFolder()
+		if res.note:
+			ui.message(tr(f"{res.note} is not a folder on disk; using your home folder", f"{res.note} ไม่ใช่โฟลเดอร์บนดิสก์ จะใช้โฟลเดอร์ผู้ใช้แทน"))
+		folder = self._resolveSubfolder(res)
+		if folder is None:
+			return
+		entries = self._launchEntries if self._launchEntries is not None else self._detectNow()
+		c = settings.conf()
+		dlg = launcherDialog.LauncherDialog(
+			gui.mainFrame, folder, entries, self._store,
+			preferWT=c["launcherPreferWT"], showLimited=c["launcherShowLimited"], redetect=self._detectNow,
+		)
+
+		def done(resCode):
+			if resCode == wx.ID_OK and dlg.result:
+				entry, f, admin, inWT = dlg.result
+				core.callLater(150, self._launch, entry, f, admin, inWT)
+
+		modal.run(dlg, done)
+
+	def _openDirect(self, match, name):
+		"""Open the first program whose id matches, in the current folder, without the dialog."""
+		entries = self._launchEntries if self._launchEntries is not None else self._detectNow()
+		entry = next((e for e in entries if match(e.id)), None)
+		if not entry:
+			ui.message(tr(f"{name} was not found on this computer", f"ไม่พบ {name} ในเครื่องนี้"))
+			return
+		folder = self._resolveSubfolder(self._currentFolder())
+		if folder is not None:
+			inWT = terminals.defaultInWT(entry, settings.conf()["launcherPreferWT"])
+			self._launch(entry, folder, inWT=inWT)
+
+	@script(description=tr("TermAssist: open the last used terminal in the current folder", "TermAssist: เปิดเทอร์มินัลที่ใช้ล่าสุดที่โฟลเดอร์ปัจจุบัน"))
+	def script_openLastTerminalHere(self, gesture):
+		last = self._store.data.get("lastLauncher") or "cmd"
+		wx.CallAfter(self._openDirect, lambda i: i == last, last)
+
+	@script(description=tr("TermAssist: open Command Prompt in the current folder", "TermAssist: เปิด Command Prompt ที่โฟลเดอร์ปัจจุบัน"))
+	def script_openCmdHere(self, gesture):
+		wx.CallAfter(self._openDirect, lambda i: i == "cmd", "Command Prompt")
+
+	@script(description=tr("TermAssist: open Windows PowerShell in the current folder", "TermAssist: เปิด Windows PowerShell ที่โฟลเดอร์ปัจจุบัน"))
+	def script_openPowerShellHere(self, gesture):
+		wx.CallAfter(self._openDirect, lambda i: i == "powershell", "Windows PowerShell")
+
+	@script(description=tr("TermAssist: open PowerShell 7 in the current folder", "TermAssist: เปิด PowerShell 7 ที่โฟลเดอร์ปัจจุบัน"))
+	def script_openPwshHere(self, gesture):
+		wx.CallAfter(self._openDirect, lambda i: i == "pwsh", "PowerShell 7")
+
+	@script(description=tr("TermAssist: open Windows Terminal in the current folder", "TermAssist: เปิด Windows Terminal ที่โฟลเดอร์ปัจจุบัน"))
+	def script_openWindowsTerminalHere(self, gesture):
+		wx.CallAfter(self._openDirect, lambda i: i == "wt", "Windows Terminal")
+
+	@script(description=tr("TermAssist: open Git Bash in the current folder", "TermAssist: เปิด Git Bash ที่โฟลเดอร์ปัจจุบัน"))
+	def script_openGitBashHere(self, gesture):
+		wx.CallAfter(self._openDirect, lambda i: i == "gitbash", "Git Bash")
+
+	@script(description=tr("TermAssist: open WSL (first Linux distribution) in the current folder", "TermAssist: เปิด WSL (Linux ตัวแรก) ที่โฟลเดอร์ปัจจุบัน"))
+	def script_openWslHere(self, gesture):
+		wx.CallAfter(self._openDirect, lambda i: i.startswith("wsl:"), "WSL")
+
+	@script(description=tr("TermAssist: open PuTTY", "TermAssist: เปิด PuTTY"))
+	def script_openPutty(self, gesture):
+		wx.CallAfter(self._openDirect, lambda i: i == "putty", "PuTTY")
 
 
 if globalVars.appArgs.secure:

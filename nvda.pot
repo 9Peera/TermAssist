@@ -7,211 +7,263 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: globalPlugins/termAssist/__init__.py:473
+#: globalPlugins/termAssist/__init__.py:479
 msgid "Press NVDA+Control+Shift+P, then:"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:371
+#: globalPlugins/termAssist/__init__.py:377
 msgid "TermAssist: status of nano, vim, pager, top or htop"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:399
+#: globalPlugins/termAssist/__init__.py:405
 msgid "Getting the list from the server"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:453
+#: globalPlugins/termAssist/__init__.py:459
 msgid "Enter the TermAssist command layer"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:474
+#: globalPlugins/termAssist/__init__.py:480
 msgid "TermAssist help"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:469
+#: globalPlugins/termAssist/__init__.py:475
 msgid "TermAssist: list layer commands"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:501
+#: globalPlugins/termAssist/__init__.py:507
 msgid "TermAssist: read the current command"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:509
+#: globalPlugins/termAssist/__init__.py:515
 msgid "TermAssist: read the top line of the screen"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:516
+#: globalPlugins/termAssist/__init__.py:522
 msgid "TermAssist: read the bottom line of the screen"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:523
+#: globalPlugins/termAssist/__init__.py:529
 msgid "TermAssist: summary of the last command"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:550
+#: globalPlugins/termAssist/__init__.py:556
 msgid "Output: "
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:541
+#: globalPlugins/termAssist/__init__.py:547
 msgid "TermAssist: view output of the last command"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:562
+#: globalPlugins/termAssist/__init__.py:568
 msgid "Terminal history"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:553
+#: globalPlugins/termAssist/__init__.py:559
 msgid "TermAssist: view the whole output history"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:564
+#: globalPlugins/termAssist/__init__.py:570
 msgid "TermAssist: session information"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:588
+#: globalPlugins/termAssist/__init__.py:594
 msgid "TermAssist: toggle the command finished sound"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:637
+#: globalPlugins/termAssist/__init__.py:643
 msgid "TermAssist diagnostics (copied)"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:594
+#: globalPlugins/termAssist/__init__.py:600
 msgid "TermAssist: diagnostics report"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:640
+#: globalPlugins/termAssist/__init__.py:646
 msgid "TermAssist: edit the current command line"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:654
+#: globalPlugins/termAssist/__init__.py:660
 msgid "TermAssist: compose multi-line text or write a file"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:668
+#: globalPlugins/termAssist/__init__.py:674
 msgid "TermAssist: command library"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:734
+#: globalPlugins/termAssist/__init__.py:740
 msgid "Service not installed"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:735
+#: globalPlugins/termAssist/__init__.py:741
 msgid "&Install"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:735
+#: globalPlugins/termAssist/__init__.py:741
 msgid "&Use anyway"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:735
+#: globalPlugins/termAssist/__init__.py:741
 msgid "Cancel"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:171
+#: globalPlugins/termAssist/__init__.py:941
+msgid "TermAssist: open a terminal in the current folder"
+msgstr ""
+
+#: globalPlugins/termAssist/__init__.py:981
+msgid "TermAssist: open the last used terminal in the current folder"
+msgstr ""
+
+#: globalPlugins/termAssist/__init__.py:986
+msgid "TermAssist: open Command Prompt in the current folder"
+msgstr ""
+
+#: globalPlugins/termAssist/__init__.py:990
+msgid "TermAssist: open Windows PowerShell in the current folder"
+msgstr ""
+
+#: globalPlugins/termAssist/__init__.py:994
+msgid "TermAssist: open PowerShell 7 in the current folder"
+msgstr ""
+
+#: globalPlugins/termAssist/__init__.py:998
+msgid "TermAssist: open Windows Terminal in the current folder"
+msgstr ""
+
+#: globalPlugins/termAssist/__init__.py:1002
+msgid "TermAssist: open Git Bash in the current folder"
+msgstr ""
+
+#: globalPlugins/termAssist/__init__.py:1006
+msgid "TermAssist: open WSL (first Linux distribution) in the current folder"
+msgstr ""
+
+#: globalPlugins/termAssist/__init__.py:1010
+msgid "TermAssist: open PuTTY"
+msgstr ""
+
+#: globalPlugins/termAssist/__init__.py:177
 msgid "Not in a terminal"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:379
+#: globalPlugins/termAssist/__init__.py:385
 msgid "No full-screen program detected"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:392
+#: globalPlugins/termAssist/__init__.py:398
 msgid "The terminal is not at a prompt; type the value instead"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:422
+#: globalPlugins/termAssist/__init__.py:428
 msgid "No answer from the server"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:432
+#: globalPlugins/termAssist/__init__.py:438
 msgid "Password prompt, typing echo muted"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:484
+#: globalPlugins/termAssist/__init__.py:490
 msgid "No line"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:487
+#: globalPlugins/termAssist/__init__.py:493
 msgid "blank"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:496
+#: globalPlugins/termAssist/__init__.py:502
 msgid "Nothing to copy"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:499
+#: globalPlugins/termAssist/__init__.py:505
 msgid "Copied: "
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:507
+#: globalPlugins/termAssist/__init__.py:513
 msgid "Command line is empty"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:533
+#: globalPlugins/termAssist/__init__.py:539
 msgid "No command yet"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:548
+#: globalPlugins/termAssist/__init__.py:554
 msgid "No output"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:560
+#: globalPlugins/termAssist/__init__.py:566
 msgid "No history"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:575
+#: globalPlugins/termAssist/__init__.py:581
 msgid "Prompt not recognized"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:578
+#: globalPlugins/termAssist/__init__.py:584
 msgid "command running"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:592
+#: globalPlugins/termAssist/__init__.py:598
 msgid "Finished sound on"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:592
+#: globalPlugins/termAssist/__init__.py:598
 msgid "Finished sound off"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:720
+#: globalPlugins/termAssist/__init__.py:726
 msgid "Checking which services this server has"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:738
+#: globalPlugins/termAssist/__init__.py:744
 msgid "Installing. Run Detect services again when it finishes."
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:749
+#: globalPlugins/termAssist/__init__.py:755
 msgid "none"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:367
+#: globalPlugins/termAssist/__init__.py:910
+msgid "Selected folder"
+msgstr ""
+
+#: globalPlugins/termAssist/__init__.py:911
+msgid "&Selected folder"
+msgstr ""
+
+#: globalPlugins/termAssist/__init__.py:911
+msgid "&Current folder"
+msgstr ""
+
+#: globalPlugins/termAssist/__init__.py:933
+msgid "Cancelled, or administrator rights were refused"
+msgstr ""
+
+#: globalPlugins/termAssist/__init__.py:373
 msgid "End"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:770
+#: globalPlugins/termAssist/__init__.py:776
 msgid "(Leave blank and press OK to choose from a list on the server)"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:817
+#: globalPlugins/termAssist/__init__.py:823
 msgid "Confirm"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:817
+#: globalPlugins/termAssist/__init__.py:823
 msgid "&Run"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:772
+#: globalPlugins/termAssist/__init__.py:778
 msgid "(Type the value. Press Cancel to stop.)"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:783
+#: globalPlugins/termAssist/__init__.py:789
 msgid "A value is required; command not sent"
 msgstr ""
 
-#: globalPlugins/termAssist/__init__.py:794
+#: globalPlugins/termAssist/__init__.py:800
 msgid "No items. "
 msgstr ""
 
@@ -391,6 +443,68 @@ msgstr ""
 msgid "Content of a &file"
 msgstr ""
 
+#: globalPlugins/termAssist/launcherDialog.py:39
+msgid "&Folder:"
+msgstr ""
+
+#: globalPlugins/termAssist/launcherDialog.py:43
+msgid "&Program:"
+msgstr ""
+
+#: globalPlugins/termAssist/launcherDialog.py:30
+msgid "TermAssist — Open terminal here"
+msgstr ""
+
+#: globalPlugins/termAssist/launcherDialog.py:47
+msgid "&Open"
+msgstr ""
+
+#: globalPlugins/termAssist/launcherDialog.py:48
+msgid "Add my &own program..."
+msgstr ""
+
+#: globalPlugins/termAssist/launcherDialog.py:49
+msgid "&Remove"
+msgstr ""
+
+#: globalPlugins/termAssist/launcherDialog.py:50
+msgid "Find &new programs"
+msgstr ""
+
+#: globalPlugins/termAssist/launcherDialog.py:107
+msgid "Choose a folder"
+msgstr ""
+
+#: globalPlugins/termAssist/launcherDialog.py:126
+msgid "Choose the program"
+msgstr ""
+
+#: globalPlugins/termAssist/launcherDialog.py:41
+msgid "&Browse..."
+msgstr ""
+
+#: globalPlugins/termAssist/launcherDialog.py:44
+msgid "Open in &Windows Terminal (best for NVDA)"
+msgstr ""
+
+#: globalPlugins/termAssist/launcherDialog.py:45
+msgid "Run as &administrator"
+msgstr ""
+
+#: globalPlugins/termAssist/launcherDialog.py:134
+msgid "Name shown in the list:"
+msgstr ""
+
+#: globalPlugins/termAssist/launcherDialog.py:134
+msgid "Add program"
+msgstr ""
+
+#: globalPlugins/termAssist/launcherDialog.py:140
+msgid ""
+"Arguments. Write {dir} where the folder goes, for example --cd=\"{dir}\". "
+"Leave empty to start in the folder:"
+msgstr ""
+
 #: globalPlugins/termAssist/settings.py:54
 msgid "&Method for sending text:"
 msgstr ""
@@ -407,11 +521,19 @@ msgstr ""
 msgid "Other terminal programs, experimental (app names, comma separated):"
 msgstr ""
 
-#: globalPlugins/termAssist/settings.py:73
+#: globalPlugins/termAssist/settings.py:75
+msgid "When a folder is selected in File Explorer, open the terminal &in:"
+msgstr ""
+
+#: globalPlugins/termAssist/settings.py:94
+msgid "&KiTTY program file (if not found automatically):"
+msgstr ""
+
+#: globalPlugins/termAssist/settings.py:97
 msgid "Backup screen check for background terminals (&milliseconds):"
 msgstr ""
 
-#: globalPlugins/termAssist/settings.py:80
+#: globalPlugins/termAssist/settings.py:104
 msgid "&History size (lines):"
 msgstr ""
 
@@ -439,7 +561,7 @@ msgstr ""
 msgid "Announce nano, vim and pager &status changes"
 msgstr ""
 
-#: globalPlugins/termAssist/settings.py:87
+#: globalPlugins/termAssist/settings.py:111
 msgid "The prompt regular expression is not valid."
 msgstr ""
 
@@ -449,4 +571,27 @@ msgstr ""
 
 #: globalPlugins/termAssist/settings.py:58
 msgid "Type characters directly (PuTTY family only)"
+msgstr ""
+
+#: globalPlugins/termAssist/settings.py:78
+msgid "Ask the first time"
+msgstr ""
+
+#: globalPlugins/termAssist/settings.py:79
+msgid "The selected folder"
+msgstr ""
+
+#: globalPlugins/termAssist/settings.py:80
+msgid "The current folder"
+msgstr ""
+
+#: globalPlugins/termAssist/settings.py:84
+msgid ""
+"Open Git Bash, MSYS2, Cygwin and WSL in &Windows Terminal when available"
+msgstr ""
+
+#: globalPlugins/termAssist/settings.py:89
+msgid ""
+"Show terminal programs NVDA can read only a &little (WezTerm, Alacritty, "
+"Tabby)"
 msgstr ""

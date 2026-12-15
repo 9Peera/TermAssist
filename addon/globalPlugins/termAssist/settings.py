@@ -69,6 +69,30 @@ class TermAssistPanel(SettingsPanel):
 			tr("Other terminal programs, experimental (app names, comma separated):", "โปรแกรมเทอร์มินัลอื่น แบบทดลอง (ชื่อแอป คั่นด้วยจุลภาค):"), wx.TextCtrl
 		)
 		self.extraApps.SetValue(c["extraApps"])
+		# --- Open terminal here
+		self.subModes = ["unset", "use", "ignore"]
+		self.subfolder = h.addLabeledControl(
+			tr("When a folder is selected in File Explorer, open the terminal &in:", "เมื่อเลือกโฟลเดอร์ย่อยไว้ใน File Explorer ให้เปิดเทอร์มินัล&ที่:"),
+			wx.Choice,
+			choices=[
+				tr("Ask the first time", "ถามครั้งแรกที่ใช้"),
+				tr("The selected folder", "โฟลเดอร์ที่เลือก"),
+				tr("The current folder", "โฟลเดอร์ปัจจุบัน"),
+			],
+		)
+		self.subfolder.SetSelection(self.subModes.index(c["launcherSubfolder"]))
+		self.preferWT = h.addItem(wx.CheckBox(self, label=tr(
+			"Open Git Bash, MSYS2, Cygwin and WSL in &Windows Terminal when available",
+			"เปิด Git Bash, MSYS2, Cygwin และ WSL ใน &Windows Terminal เมื่อมีในเครื่อง",
+		)))
+		self.preferWT.SetValue(c["launcherPreferWT"])
+		self.showLimited = h.addItem(wx.CheckBox(self, label=tr(
+			"Show terminal programs NVDA can read only a &little (WezTerm, Alacritty, Tabby)",
+			"แสดงโปรแกรมเทอร์มินัลที่ NVDA อ่านได้&จำกัด (WezTerm, Alacritty, Tabby)",
+		)))
+		self.showLimited.SetValue(c["launcherShowLimited"])
+		self.kittyPath = h.addLabeledControl(tr("&KiTTY program file (if not found automatically):", "ไฟล์โปรแกรม &KiTTY (ถ้าหาไม่เจอเอง):"), wx.TextCtrl)
+		self.kittyPath.SetValue(c["kittyPath"])
 		self.poll = h.addLabeledControl(
 			tr(
 				"Backup screen check for background terminals (&milliseconds):",
@@ -104,4 +128,8 @@ class TermAssistPanel(SettingsPanel):
 		c["promptRegex"] = self.promptRe.GetValue().strip()
 		c["pollInterval"] = self.poll.GetValue()
 		c["extraApps"] = self.extraApps.GetValue().strip()
+		c["launcherSubfolder"] = self.subModes[self.subfolder.GetSelection()]
+		c["launcherPreferWT"] = self.preferWT.GetValue()
+		c["launcherShowLimited"] = self.showLimited.GetValue()
+		c["kittyPath"] = self.kittyPath.GetValue().strip().strip('"')
 		c["historySize"] = self.hist.GetValue()

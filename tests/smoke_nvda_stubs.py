@@ -88,7 +88,9 @@ class GP:
 mod("globalPluginHandler", GlobalPlugin=GP)
 mod("scriptHandler", script=script)
 mod("addonHandler", initTranslation=lambda: None)
-mod("api", copyToClip=lambda t, notify=False: True, getClipData=lambda: "old", getFocusObject=lambda: None)
+foreground = types.SimpleNamespace(windowClassName="Shell_TrayWnd", windowHandle=1, name="")
+mod("api", copyToClip=lambda t, notify=False: True, getClipData=lambda: "old", getFocusObject=lambda: None,
+	getForegroundObject=lambda: foreground)
 mod("core", callLater=lambda ms, f, *a, **k: f(*a, **k))
 mod("globalVars", appArgs=types.SimpleNamespace(configPath="/tmp/ta_cfg", secure=False))
 modalResults = []
@@ -445,6 +447,95 @@ p._onTimer()
 assert spoken[-1] == "[ Wrote 1 line ]", spoken[-1]
 p.script_profileSummary(None)
 print("profile:", spoken[-1])
+
+# ---- 1.2.0: open terminal here
+from termAssist import folders as F, launch as LA, launcherDialog as LD, terminals as TT  # noqa: E402
+
+started = []
+LA.start = lambda target, admin=False: (started.append((target, admin)), 0)[1]
+tmp = os.path.join("/tmp", "ta_launch_test", "งาน ปี 2569")
+sub = os.path.join(tmp, "src")
+os.makedirs(sub, exist_ok=True)
+entries = TT.detect(types.SimpleNamespace(
+	env=lambda n: {"SystemRoot": "C:\\Windows"}.get(n), exists=lambda p: False, which=lambda n: None,
+	reg=lambda *a: None, regSubkeys=lambda *a: [], run=lambda *a, **k: None, readText=lambda p: None, listdir=lambda p: []))
+p._launchEntries = entries
+
+# Explorer in front, one subfolder selected: asked the first time, then remembered
+foreground.windowClassName, foreground.windowHandle, foreground.name = "CabinetWClass", 77, "งาน ปี 2569"
+F.explorerFolder = lambda hwnd, title: F.FolderResult(tmp, "explorer", selectedFolder=sub)
+assert c["launcherSubfolder"] == "unset"
+shownBefore = len(NVDAMessageDialog.shown)
+modalResults.append(5103)  # Selected folder
+res = p._currentFolder()
+assert res.path == tmp and p._resolveSubfolder(res) == sub
+assert c["launcherSubfolder"] == "use" and len(NVDAMessageDialog.shown) == shownBefore + 1
+assert p._resolveSubfolder(p._currentFolder()) == sub and len(NVDAMessageDialog.shown) == shownBefore + 1, "asked only once"
+c["launcherSubfolder"] = "ignore"
+assert p._resolveSubfolder(p._currentFolder()) == tmp
+c["launcherSubfolder"] = "unset"
+modalResults.append(5101)  # Cancel
+assert p._resolveSubfolder(p._currentFolder()) is None and c["launcherSubfolder"] == "unset"
+print("subfolder question ok")
+
+# dialog result -> launch -> spoken confirmation, last program remembered
+class FakeLauncher:
+	def __init__(self, parent, folder, ents, store, preferWT, showLimited, redetect):
+		FakeLauncher.args = (folder, [e.id for e in ents], preferWT, showLimited)
+		ps = next(e for e in ents if e.id == "powershell")
+		self.result = (ps, folder, False, False)
+
+LD.LauncherDialog = FakeLauncher
+c["launcherSubfolder"] = "ignore"
+p.script_openTerminalHere(None)
+target, admin = started[-1]
+assert FakeLauncher.args[0] == tmp and FakeLauncher.args[2] is True and FakeLauncher.args[3] is False
+assert target.file.endswith("powershell.exe") and "Set-Location -LiteralPath" in target.params and tmp in target.params
+assert spoken[-1] == "กำลังเปิด Windows PowerShell ที่ งาน ปี 2569", spoken[-1]
+assert p._store.data["lastLauncher"] == "powershell"
+print("open here ok:", spoken[-1])
+
+# direct command and the last-used one
+p.script_openCmdHere(None)
+assert started[-1][0].params == f'/K cd /d "{tmp}"'
+p.script_openLastTerminalHere(None)
+assert started[-1][0].file.endswith("cmd.exe")
+p.script_openGitBashHere(None)
+assert spoken[-1] == "ไม่พบ Git Bash ในเครื่องนี้", spoken[-1]
+print("direct commands ok")
+
+# error messages
+LA.start = lambda target, admin=False: LA.ERR_ACCESS_DENIED
+p._launch(entries[0], tmp, admin=True)
+assert "ไม่ได้รับสิทธิ์ผู้ดูแลระบบ" in spoken[-1]
+LA.start = lambda target, admin=False: LA.ERR_FILE_NOT_FOUND
+p._launch(entries[0], tmp)
+assert spoken[-1].startswith("ไม่พบโปรแกรม")
+print("launch errors ok")
+
+# desktop, local terminal prompt, fallbacks
+F.desktopFolder = lambda: F.FolderResult("/tmp", "desktop")
+foreground.windowClassName = "Progman"
+assert p._currentFolder().kind == "desktop"
+foreground.windowClassName = "Notepad"
+ad.screen = [f"PS {tmp}> "]
+F.folderFromPromptLines = lambda lines, home: tmp if lines and lines[-1].startswith("PS ") else None
+r = p._currentFolder()
+assert r.kind == "terminal" and r.path == tmp, r
+ad.screen = ["root@srv:~#"]
+assert p._currentFolder().kind == "last"  # remembered from Explorer
+print("folder sources ok")
+
+# background detection fills the cache without blocking
+import threading as _th  # noqa: E402
+TT.detect = lambda probe, **kw: ["detected"]
+p._launchEntries = None
+p._detectInBackground()
+for t in _th.enumerate():
+	if t.name == "TermAssist program detection":
+		t.join(2)
+assert p._launchEntries == ["detected"] and p._detecting is False
+print("background detection ok")
 
 p.terminate()
 print("SMOKE OK")

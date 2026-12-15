@@ -10,6 +10,7 @@ Exit code 1 lists what is missing, so CI can warn before an API-breaking NVDA re
 """
 import ast
 import os
+import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -19,6 +20,7 @@ ADDON = os.path.join(ROOT, "addon", "globalPlugins", "termAssist")
 NOT_NVDA = {
 	"ast", "collections", "ctypes", "functools", "json", "os", "re", "shlex", "sys", "time", "types",
 	"urllib", "winreg", "wx", "typing", "enum", "dataclasses", "inspect", "difflib", "itertools",
+	"threading", "subprocess", "ntpath", "comtypes",  # comtypes is bundled with NVDA, not in its source tree
 }
 # Attributes that are set at runtime or are instance members, not module-level names.
 RUNTIME_ATTRS = {
@@ -69,8 +71,29 @@ def moduleFile(src, mod):
 	return None
 
 
+_DEF = re.compile(r"^(?:async\s+)?(?:def|class)\s+(\w+)", re.M)
+_ASSIGN = re.compile(r"^(\w+)\s*(?::[^=\n]*)?=", re.M)
+_IMPORT = re.compile(r"^\s*(?:from\s+\S+\s+)?import\s+(.+)$", re.M)
+
+
+def _namesByText(source):
+	"""Fallback for NVDA sources written for a newer Python than the one running this check
+	(NVDA's development branch targets Python 3.15). Top-level names only, by line patterns."""
+	names = set(_DEF.findall(source)) | set(_ASSIGN.findall(source))
+	for imp in _IMPORT.findall(source):
+		for part in imp.strip("() ").split(","):
+			part = part.strip()
+			if part:
+				names.add(part.split(" as ")[-1].strip().split(".")[0])
+	return names
+
+
 def definedNames(path):
-	tree = ast.parse(open(path, encoding="utf-8").read())
+	source = open(path, encoding="utf-8").read()
+	try:
+		tree = ast.parse(source)
+	except SyntaxError:
+		return _namesByText(source)
 	names = set()
 	for node in tree.body:
 		if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):

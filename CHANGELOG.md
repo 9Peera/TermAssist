@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.2.0 — 2026-12-15
+
+* New: **Open terminal here** (NVDA+Control+Shift+T, works anywhere). Uses the folder open in File Explorer (including Windows 11 tabs), the desktop, or the current folder of a local cmd / PowerShell / Git Bash; otherwise the last Explorer folder or your home folder.
+* Programs found automatically: Command Prompt, Windows PowerShell, PowerShell 7, Windows Terminal and every visible profile, Git Bash, MSYS2 (UCRT64, MINGW64, MSYS, CLANG64), Cygwin, each WSL distribution, Nushell, PuTTY and KiTTY (open the program or connect to a saved session), Cmder, ConEmu, Tabby, WezTerm, Alacritty, Visual Studio Developer Command Prompt and Developer PowerShell, VS Code, plus your own programs with `{dir}` in the arguments.
+* Git Bash, MSYS2, Cygwin, WSL and Nushell open inside Windows Terminal by default when it is installed (best NVDA reading); a checkbox switches per launch.
+* Run as administrator (UAC), keeping the folder even for cmd and PowerShell, which otherwise start in System32 when elevated.
+* A selected subfolder in File Explorer: asked the first time, then remembered (change in settings).
+* Programs NVDA can read only a little (WezTerm, Alacritty, Tabby) are hidden unless enabled in settings.
+* Direct commands without the dialog (no default keys; assign in Input gestures): last used terminal, Command Prompt, Windows PowerShell, PowerShell 7, Windows Terminal, Git Bash, WSL, PuTTY.
+* Programs are detected in the background at start, so the dialog opens immediately.
+* API check tool reads NVDA sources written for newer Python versions (NVDA's development branch targets Python 3.15).
+
 ## 1.1.0 — 2026-12-12
 
 * Event-driven: the screen is checked when NVDA reports a text change in the focused terminal (`event_textChange`), batched over 120 ms, instead of every 400 ms. The timer is now only a backup (default 1 s) for background terminals, server lookups and terminals without events.

@@ -43,6 +43,7 @@ jobs:
         run: |
           pip install -r requirements-dev.txt
           python tests/test_core.py
+          python tests/test_launcher.py
           python tests/smoke_nvda_stubs.py
           python tools/build.py
 
